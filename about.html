@@ -488,6 +488,9 @@ function _lum(hex){const m=/^#?([0-9a-f]{6})$/i.exec(String(hex||"").trim());if(
   const n=parseInt(m[1],16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
   return (0.2126*r+0.7152*g+0.0722*b)/255;}
 function applySettingsExtras(s){
+  document.querySelectorAll('a[href^="https://"]').forEach(function(a){
+    if(a.hostname&&a.hostname!==location.hostname){
+      a.target="_blank";a.rel="noopener noreferrer";}});
   const root=document.documentElement.style;
   /* v4 contrast lock: old Sheet seed themeBg #070a1a must never darken
      the page again. Only luminance-safe theme values are accepted. */
