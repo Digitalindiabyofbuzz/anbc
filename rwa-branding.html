@@ -538,7 +538,7 @@ box-shadow:0 14px 34px rgba(38,36,92,.22)}
 <img alt="Portfolio glimpse"><p style="margin-top:16px;color:var(--gold2);font-weight:800"></p>
 <button class="btn small" style="margin-top:18px" onclick="document.getElementById('lightbox').classList.remove('open')">Close</button>
 </div></div>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>(document.getElementById("year")||{}).textContent=new Date().getFullYear();</script>
 <script>(function(){function mem(){var d={};return{getItem:function(k){return k in d?d[k]:null;},setItem:function(k,v){d[k]=String(v);},removeItem:function(k){delete d[k];},clear:function(){d={};}};}["localStorage","sessionStorage"].forEach(function(name){try{var s=window[name];s.setItem("__anbc_test","1");s.removeItem("__anbc_test");}catch(e){try{Object.defineProperty(window,name,{value:mem(),configurable:true});}catch(e2){}}});})();
 
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaP_v6_8VuFI1GIfQQ88WWF2WHqf37fstTksAG4VaMZ9k9gbZ4-x-JUy6DNCRmN0wcXA/exec"; /* Paste your Google Apps Script Web App URL here, or set it in Admin > Settings. */
@@ -871,7 +871,7 @@ function initMotion(){
     btn.addEventListener("mouseleave",()=>btn.style.transform="");});
   const canvas=document.getElementById("particles");
   if(canvas&&String(DB.settings.motionOn||"yes")!=="no"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-    const ctx=canvas.getContext("2d");let W,H,pts=[];
+    const ctx=canvas.getContext("2d")||{clearRect(){},beginPath(){},arc(){},fill(){},moveTo(){},lineTo(){},stroke(){}};let W,H,pts=[];
     function size(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;
       pts=Array.from({length:Math.min(parseInt(DB.settings.particleDensity||"90",10),W/10)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,hue:Math.random()>.5?"245,185,66":"167,139,250"}));}
     size();addEventListener("resize",size);
@@ -930,7 +930,7 @@ function initNotifications(){
   const close=document.getElementById("offerClose");
   if(close) close.onclick=()=>document.getElementById("offerModal").classList.remove("open");
 }
-document.addEventListener("DOMContentLoaded",()=>{renderAll();initMotion();initEnquiry();initNewsletter();initSearch();initNotifications();syncFromSheet(false);});
+document.addEventListener("DOMContentLoaded",()=>{[renderAll,initMotion,initEnquiry,initNewsletter,initSearch,initNotifications].forEach(f=>{try{f();}catch(e){console.error(e);}});try{syncFromSheet(false);}catch(e){}});
 
 /* ===== v4 universal image lightbox (delegation: works after Sheet
    re-render, on static and dynamically rendered images alike) ===== */
@@ -1198,6 +1198,9 @@ document.addEventListener("keydown",function(e){
     if(wa)wa.href=waLink()+"?text="+encodeURIComponent("Hello Anbc Events, I want to plan an event.");
     if(call)call.href="tel:"+phone().replace(/[^+\d]/g,"");
   };
+  function _aiBoot(){try{window.initAiChat();}catch(e){console.error(e);}}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",_aiBoot);else _aiBoot();
+  setTimeout(_aiBoot,600);setTimeout(_aiBoot,2500);
   var _origASE=applySettingsExtras;
   applySettingsExtras=function(s){_origASE(s);try{window.initAiChat(s);}catch(e){}};
 })();
