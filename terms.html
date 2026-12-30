@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+  EDIT HERE - MANUAL CHANGES  |  ANBC EVENTS  |  Page: Terms and Conditions
+  =====================================================================
+  1. QUICK CHANGES (phone, email, colours): edit SITE_CONFIG
+     in the SITE_CONFIG block right below this comment. One place, whole page.
+  2. TEXT / PHOTOS / SERVICES / OFFERS: easiest from admin.html
+     (Admin Panel). Or search in this file for the exact words you see
+     on the page and change them. Section comments mark each block.
+  3. PHOTO CHANGE: replace an image src="data:image/...;base64,..."
+     with your own base64 data URI or a normal https image URL.
+     Or use Admin > Media Library > Upload (recommended).
+  4. DATABASE: paste your Google Apps Script Web App URL into
+     appsScriptUrl below (see apps-script.txt and README-DEPLOY.txt).
+  5. ADMIN PASSWORD: default is in README-DEPLOY.txt. Change it in
+     Admin > Settings. Do not write the real password in this file.
+====================================================================== -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms and Conditions | Anbc Events - Advancement Through Technology</title>
+<meta name="description" content="Terms and Conditions of Anbc Events, Lajpat Nagar, New Delhi.">
+<meta property="og:title" content="Terms and Conditions | Anbc Events">
+<meta property="og:description" content="Terms and Conditions of Anbc Events, Lajpat Nagar, New Delhi.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNkZjAxM2EiLz48dGV4dCB4PSIzMiIgeT0iNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiNmZmYiPmFuYmM8L3RleHQ+PC9zdmc+">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Anbc Events","slogan":"Advancement Through Technology","telephone":"+91 88000 00142","email":"info@anbcevents.com","address":{"@type":"PostalAddress","streetAddress":"E-261, Lajpat Nagar","addressLocality":"New Delhi","postalCode":"110024","addressCountry":"IN"},"openingHours":"Mo-Sa 10:00-19:00","areaServed":"India","sameAs":["https://twitter.com/AnbcEvents","https://facebook.com/AnbcEvents","https://instagram.com/anbcevents","https://linkedin.com/company/anbc-events"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* ================= EDIT HERE - MANUAL CHANGES =================
+   Change values between the quotes. Keep commas and quotes as they are.
+   Admin Panel settings (same browser / Google Sheet) override these. */
+const SITE_CONFIG = {
+  siteName: "Anbc Events",
+  tagline: "Advancement Through Technology",
+  phone: "+91 88000 00142",
+  phone2: "+011 49148527",
+  whatsapp: "918800000142",
+  email: "info@anbcevents.com",
+  address: "E-261, Lajpat Nagar, New Delhi-110024",
+  hours: "24/7 communication and event support",
+  facebook: "", instagram: "", linkedin: "", youtube: "",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxaP_v6_8VuFI1GIfQQ88WWF2WHqf37fstTksAG4VaMZ9k9gbZ4-x-JUy6DNCRmN0wcXA/exec",   /* Database URL: baked in at generation. Empty = DRAFT, waiting for user Apps Script URL. */
+  showHeader: true,    /* txt embed version sets this false: Google Sites gives the page name/header */
+  showSlimStrip: true, /* slim contact/credit strip at bottom of embed version */
+  siteBaseUrl: "",     /* Google Sites base URL, e.g. "https://sites.google.com/view/anbcevents/" - internal links then point to your Google Sites pages */
+  pageLinks: { "index.html":"home", "about.html":"about", "services.html":"services", "portfolio.html":"portfolio", "clients.html":"clients", "blogs.html":"blogs", "faq.html":"faq", "contact.html":"contact", "offers.html":"offers" },
+  theme: { primary: "#df013a", accent: "#26245c", background: "#f5f9fc" }
+};
+document.documentElement.style.setProperty("--gold", SITE_CONFIG.theme.primary);
+document.documentElement.style.setProperty("--violet", SITE_CONFIG.theme.accent);
+document.documentElement.style.setProperty("--bg", SITE_CONFIG.theme.background);
+</script>
+<style>
+:root{--bg:#070a1a;--bg2:#0d1230;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--text:#f6f3ff;--muted:#b9b4d6;--gold:#f5b942;--gold2:#ffd98a;--violet:#8b5cf6;--pink:#ec4899;--cyan:#38bdf8;--green:#34d399;--red:#fb7185;--radius:22px;--shadow:0 24px 60px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-body,Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif);background:radial-gradient(1000px 600px at 85% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(900px 500px at -10% 20%,rgba(245,185,66,.18),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));color:var(--text);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}::selection{background:var(--gold);color:#1a1200}
+h1,h2,h3,.serif{font-family:var(--font-display,Georgia,"Playfair Display","Times New Roman",serif);line-height:1.12;letter-spacing:.2px}
+.wrap{width:min(1200px,92%);margin:0 auto}.section{padding:96px 0;position:relative}.eyebrow{display:inline-flex;gap:10px;align-items:center;text-transform:uppercase;letter-spacing:.28em;font-size:12px;color:var(--gold2);font-weight:700}.eyebrow:before{content:"";width:36px;height:2px;background:linear-gradient(90deg,var(--gold),var(--pink))}
+.h2{font-size:clamp(32px,4.6vw,54px);margin:14px 0 14px}.lead{color:var(--muted);max-width:760px;font-size:18px}.grad{background:linear-gradient(92deg,var(--gold2),var(--gold) 35%,var(--pink) 70%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:gradShift 6s ease infinite}
+@keyframes gradShift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+/* Preloader / progress */
+#preloader{position:fixed;inset:0;background:#05071a;z-index:200;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}#preloader.done{opacity:0;visibility:hidden}
+.loader-ring{width:84px;height:84px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:var(--gold);border-right-color:var(--pink);animation:spin 1s linear infinite;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;color:var(--gold2)}
+@keyframes spin{to{transform:rotate(360deg)}}#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--pink),var(--violet));z-index:190}
+/* Announcement + nav */
+#announce{background:linear-gradient(90deg,#7c2d12,#b45309,#7e22ce);color:#fff;text-align:center;padding:9px 44px 9px 16px;font-size:14px;position:relative;z-index:60}
+#announce button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);border:0;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer}
+header.nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(16px);background:rgba(7,10,26,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800}.logo-mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--pink),var(--violet));display:grid;place-items:center;font-family:Georgia,serif;font-size:20px;color:#fff;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite}
+.logo small{display:block;color:var(--gold2);letter-spacing:.22em;text-transform:uppercase;font-size:10px;font-weight:700}
+nav.links{display:flex;gap:6px;align-items:center}nav.links a{padding:9px 13px;border-radius:999px;color:var(--muted);font-weight:600;font-size:15px;transition:.25s}nav.links a:hover,nav.links a.active{color:#fff;background:rgba(255,255,255,.09)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid var(--line);font-weight:800;cursor:pointer;transition:transform .25s,box-shadow .25s;background:rgba(255,255,255,.06);color:#fff;font-size:16px}
+.btn.primary{background:linear-gradient(92deg,var(--gold),#f97316 55%,var(--pink));color:#1d1000;border:0;box-shadow:0 14px 34px rgba(249,115,22,.35)}
+.btn:hover{transform:translateY(-3px)} .btn.small{padding:10px 18px;font-size:14px}
+#burger{display:none;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff;border-radius:12px;width:46px;height:46px;cursor:pointer;font-size:20px}
+/* Hero / motion */
+.hero{position:relative;padding:110px 0 90px;overflow:hidden}.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:drift 11s ease-in-out infinite alternate}.orb.a{width:380px;height:380px;background:var(--violet);right:-90px;top:-90px}.orb.b{width:300px;height:300px;background:var(--gold);left:-110px;bottom:-60px;animation-delay:-4s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-50px,44px) scale(1.14)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,76px);margin:16px 0}.hero p{color:var(--muted);font-size:19px;max-width:640px}
+.rotator{color:var(--gold2);display:inline-block;min-width:280px}.rotator span{display:inline-block;animation:wordIn .55s ease both}@keyframes wordIn{from{opacity:0;transform:translateY(16px) rotateX(70deg)}to{opacity:1;transform:none}}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:14px}.hero-meta b{color:#fff;font-size:20px;display:block}
+.hero-card{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);animation:floaty 7s ease-in-out infinite;transform-style:preserve-3d}
+.hero-card img{width:100%;height:100%;object-fit:cover}.hero-badge{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(7,10,26,.72);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.chip{position:absolute;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);backdrop-filter:blur(10px);font-weight:700;font-size:13px;animation:floaty 6s ease-in-out infinite}.chip.c1{top:16px;left:-8px}.chip.c2{bottom:96px;right:-6px;animation-delay:-3s}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.04);padding:16px 0}.marquee-track{display:flex;gap:48px;width:max-content;animation:marquee 26s linear infinite;font-family:Georgia,serif;font-size:20px;color:var(--gold2);white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* Cards / grids */
+.grid{display:grid;gap:24px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:var(--radius);padding:28px;backdrop-filter:blur(12px);transition:transform .35s,border-color .35s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px);border-color:rgba(245,185,66,.55)}.card h3{font-size:24px;margin:14px 0 8px}.card p{color:var(--muted)}
+.card .thumb{border-radius:16px;overflow:hidden;margin:-8px -8px 8px}.card .thumb img{width:100%;height:210px;object-fit:cover;transition:transform .6s}.card:hover .thumb img{transform:scale(1.08)}
+.icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(245,185,66,.25),rgba(139,92,246,.3));border:1px solid var(--line)}.icon svg{width:28px;height:28px;stroke:var(--gold2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(245,185,66,.16);color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ticklist{list-style:none;margin-top:14px;display:grid;gap:9px;color:var(--muted)}.ticklist li{padding-left:28px;position:relative}.ticklist li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--pink));box-shadow:inset 0 0 0 4px rgba(7,10,26,.85)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.stat{text-align:center;padding:30px 14px}.stat b{font-family:Georgia,serif;font-size:44px;color:var(--gold2);display:block}.stat span{color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}.split img.round{border-radius:28px;border:1px solid var(--line);box-shadow:var(--shadow)}
+/* Slider, filters, faq, forms */
+.slider{overflow:hidden;border-radius:var(--radius)}.slides{display:flex;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.slide{min-width:100%;padding:44px;background:linear-gradient(150deg,rgba(139,92,246,.22),rgba(245,185,66,.12));border:1px solid var(--line);border-radius:var(--radius)}
+.slide blockquote{font-family:Georgia,serif;font-size:clamp(21px,3vw,30px);line-height:1.45}.slide .who{margin-top:22px;color:var(--gold2);font-weight:800}.dots{display:flex;gap:9px;justify-content:center;margin-top:20px}.dots button{width:11px;height:11px;border-radius:50%;border:0;background:rgba(255,255,255,.3);cursor:pointer;transition:.3s}.dots button.on{background:var(--gold);width:32px;border-radius:99px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}.filters button{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);font-weight:700;cursor:pointer}.filters button.on{background:linear-gradient(92deg,var(--gold),var(--pink));color:#1d1000;border:0}
+.faq-item{border:1px solid var(--line);border-radius:18px;margin-bottom:14px;background:rgba(255,255,255,.045);overflow:hidden}.faq-q{width:100%;text-align:left;background:none;border:0;color:#fff;padding:22px 24px;font-size:18px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;gap:16px}.faq-a{max-height:0;overflow:hidden;transition:max-height .5s ease;color:var(--muted)}.faq-a div{padding:0 24px 24px}.faq-item.open .faq-a{max-height:420px}.faq-item .plus{color:var(--gold);transition:.4s}.faq-item.open .plus{transform:rotate(45deg)}
+form.enquiry{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:14px;color:var(--gold2)}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit}select option{color:#111}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.cta-band{border-radius:30px;padding:56px;background:linear-gradient(120deg,rgba(245,185,66,.22),rgba(236,72,153,.18),rgba(139,92,246,.25));border:1px solid var(--line);text-align:center;position:relative;overflow:hidden}
+/* Footer / floats / toasts / modal */
+footer{border-top:1px solid var(--line);background:rgba(4,6,20,.75);padding:70px 0 30px;margin-top:40px}.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:38px}footer h4{margin-bottom:16px;font-family:Georgia,serif;font-size:20px}footer a,footer p{color:var(--muted);display:block;margin:8px 0}footer a:hover{color:var(--gold2)}
+.float-actions{position:fixed;right:18px;bottom:18px;display:grid;gap:11px;z-index:120}.float-actions a,.float-actions button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);cursor:pointer;box-shadow:var(--shadow);color:#fff}.float-actions svg{width:26px;height:26px;fill:#fff}
+.fa-call{background:linear-gradient(135deg,var(--gold),#f97316)}.fa-wa{background:linear-gradient(135deg,#22c55e,#15803d)}.fa-top{background:rgba(20,24,60,.9);opacity:0;pointer-events:none;transition:.3s}.fa-top.show{opacity:1;pointer-events:auto}
+#toasts{position:fixed;top:18px;right:18px;z-index:300;display:grid;gap:12px;width:min(380px,calc(100vw - 36px))}
+.toast{background:rgba(13,17,44,.94);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);animation:toastIn .45s cubic-bezier(.2,.9,.3,1.2);backdrop-filter:blur(14px)}
+.toast.success{border-left-color:var(--green)}.toast.error{border-left-color:var(--red)}.toast.offer{border-left-color:var(--gold)}.toast b{display:block;margin-bottom:3px}.toast p{color:var(--muted);font-size:14px}.toast button{float:right;background:none;border:0;color:#fff;cursor:pointer;font-size:16px}
+@keyframes toastIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+.modal{position:fixed;inset:0;background:rgba(3,5,18,.78);backdrop-filter:blur(8px);z-index:250;display:none;place-items:center;padding:20px}.modal.open{display:grid}
+.modal-box{width:min(560px,100%);background:linear-gradient(160deg,#171c48,#0b0f2e);border:1px solid rgba(245,185,66,.5);border-radius:28px;padding:42px;text-align:center;box-shadow:var(--shadow);animation:pop .5s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes pop{from{opacity:0;transform:scale(.86) translateY(30px)}to{opacity:1;transform:none}}
+.lightbox img{border-radius:20px;width:100%}.process{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}.step{padding:28px}.step:before{counter-increment:step;content:"0" counter(step);font-family:Georgia,serif;font-size:40px;color:transparent;-webkit-text-stroke:1.5px var(--gold);display:block}
+.client-logo{height:118px;display:grid;place-items:center;text-align:center;font-family:Georgia,serif;font-size:22px;padding:20px}
+@media(max-width:960px){.hero-grid,.split{grid-template-columns:1fr}.g3,.g4{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}.stats,.process{grid-template-columns:repeat(2,1fr)}
+nav.links{display:none;position:absolute;top:100%;left:4%;right:4%;flex-direction:column;align-items:stretch;background:#0d1230;border:1px solid var(--line);border-radius:18px;padding:14px}nav.links.open{display:flex}#burger{display:block}.nav-cta{display:none}}
+@media(max-width:600px){.g2,.g3,.g4,form.enquiry{grid-template-columns:1fr}.section{padding:64px 0}.hero{padding:70px 0 60px}.foot{grid-template-columns:1fr}.slide{padding:28px}.cta-band{padding:36px 22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ===== ANBC exact theme override: crimson #df013a, brick #b8302a, logo red #fe0700,
+   navy #26245c, grey #6c757d, light #f5f9fc / #f1f6fb, pink #f19cae ===== */
+:root{--bg:#f5f9fc;--bg2:#f1f6fb;--card:#ffffff;--line:#e3e9f2;--text:#26245c;--muted:#6c757d;
+--gold:#df013a;--gold2:#b8302a;--violet:#26245c;--pink:#f19cae;--cyan:#2f6fb2;--green:#1f9d63;--red:#df013a;
+--radius:18px;--shadow:0 18px 44px rgba(38,36,92,.14)}
+body{font-family:var(--font-body,"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif);
+background:radial-gradient(1000px 560px at 88% -10%,rgba(223,1,58,.10),transparent 60%),
+radial-gradient(900px 500px at -10% 18%,rgba(38,36,92,.10),transparent 55%),
+linear-gradient(180deg,#ffffff,var(--bg) 42%,var(--bg2));color:var(--text)}
+h1,h2,h3,h4,.serif{font-family:var(--font-display,Poppins,Georgia,serif);color:#26245c}
+.grad{background:linear-gradient(92deg,#fe0700,#df013a 45%,#b8302a 75%,#26245c);-webkit-background-clip:text;background-clip:text}
+.eyebrow{color:#df013a}.eyebrow:before{background:linear-gradient(90deg,#fe0700,#df013a)}
+.topbar{background:linear-gradient(90deg,#b8302a,#df013a);color:#fff;font-size:13px;padding:7px 0;position:relative;z-index:65}
+.topbar a{color:#fff;font-weight:700}.topbar-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#announce{background:linear-gradient(90deg,#26245c,#3b3780)}
+header.nav{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);box-shadow:0 8px 28px rgba(38,36,92,.08)}
+.logo-text{font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:34px;line-height:.95;position:relative;display:inline-block;
+background:linear-gradient(92deg,#fe0700,#df013a 60%,#c2188f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-text small{display:block;font-size:9px;letter-spacing:.34em;color:#df013a;-webkit-text-fill-color:#df013a;font-weight:800;margin-top:2px}
+.logo-text em{display:block;font-family:"Segoe Script","Brush Script MT",cursive;font-style:normal;font-size:13px;color:#2f6fb2;-webkit-text-fill-color:#2f6fb2;letter-spacing:0}
+.logo-swoosh{position:absolute;left:2px;right:2px;top:-7px;height:14px;border-top:4px solid transparent;border-radius:50%;
+background:linear-gradient(90deg,#f59e0b,#22c55e,#0ea5e9,#8b5cf6,#ec4899) top/100% 4px no-repeat;
+-webkit-mask:radial-gradient(ellipse 70% 100% at 50% 100%,transparent 62%,#000 63%);mask:radial-gradient(ellipse 70% 100% at 50% 100%,transparent 62%,#000 63%)}
+nav.links a{color:#3d3a6e}nav.links a:hover,nav.links a.active{color:#df013a;background:rgba(223,1,58,.08)}
+.nav-drop{position:relative;display:inline-block}.drop-menu{display:none;position:absolute;top:100%;left:0;min-width:260px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;z-index:130}
+.nav-drop:hover .drop-menu{display:grid}.drop-menu a{display:block;padding:10px 12px;border-radius:10px}
+.drop-sub{position:relative}.sub-menu{display:none;position:absolute;left:100%;top:0;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px}
+.drop-sub:hover .sub-menu{display:grid}
+.btn{background:#fff;color:#26245c;border-color:#d8e0ec}
+.btn.primary{background:linear-gradient(92deg,#fe0700,#df013a 55%,#b8302a);color:#fff;box-shadow:0 14px 30px rgba(223,1,58,.30)}
+.card{background:#fff;border-color:var(--line);box-shadow:0 10px 30px rgba(38,36,92,.07)}
+.card:hover{border-color:rgba(223,1,58,.45)}
+.card p,.lead{color:#6c757d}
+.icon{background:linear-gradient(135deg,rgba(223,1,58,.12),rgba(38,36,92,.10))}
+.icon svg{stroke:#df013a}
+.pill{background:rgba(223,1,58,.10);color:#b8302a}
+.ticklist{color:#555f6b}.ticklist li:before{background:linear-gradient(135deg,#fe0700,#df013a);box-shadow:inset 0 0 0 4px #fff}
+.hero-badge{background:rgba(255,255,255,.92);color:#26245c}
+.chip{background:rgba(255,255,255,.92);color:#26245c}
+.marquee{background:#26245c}.marquee-track{color:#fff}
+.stat b{color:#df013a}.stat{position:relative}
+.stats .stat b{background:#f19cae;color:#7a1030;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-size:32px}
+.slide{background:linear-gradient(150deg,#fff0f3,#eef4fb)}
+.slide .who{color:#df013a}.dots button{background:#cfd8e6}.dots button.on{background:#df013a}
+.filters button{background:#fff;color:#3d3a6e}.filters button.on{background:linear-gradient(92deg,#fe0700,#df013a);color:#fff}
+.faq-item{background:#fff}.faq-q{color:#26245c}.faq-item .plus{color:#df013a}
+label{color:#b8302a}
+input,select,textarea{background:#fff;color:#26245c;border-color:#d8e0ec}
+input:focus,select:focus,textarea:focus{outline-color:#df013a}
+.cta-band{background:linear-gradient(120deg,#fff0f3,#eef4fb 60%,#fff);border-color:#f3c4cf}
+footer{background:#17143d;color:#e8e9f7}footer h4{color:#fff}footer a,footer p{color:#c9cbe8}footer a:hover{color:#f19cae}
+footer .logo-text em{-webkit-text-fill-color:#9fd0ff;color:#9fd0ff}
+.modal-box{background:#fff;color:#26245c;border-color:#f3c4cf}
+.toast{background:rgba(23,20,61,.96);color:#fff}.toast p{color:#c9cbe8}
+#preloader{background:#f5f9fc}.loader-ring{border-color:rgba(38,36,92,.14);border-top-color:#df013a;border-right-color:#26245c;color:#df013a}
+#progress{background:linear-gradient(90deg,#fe0700,#df013a,#26245c)}
+.fa-call{background:linear-gradient(135deg,#fe0700,#df013a)}
+.step:before{-webkit-text-stroke:1.5px #df013a}
+.client-logo{background:#fff}
+.timeline-item{border-top:5px solid #df013a}
+.newsletter-sec{padding-top:20px}
+:focus-visible{outline:3px solid #df013a;outline-offset:2px}
+.thumb{background:linear-gradient(135deg,#26245c,#df013a)}
+@media print{body>*{display:none!important}#printSummary{display:block!important;color:#000;padding:40px;font-family:Arial,sans-serif}}
+.admin-tabs button{background:#fff;color:#3d3a6e}
+@media(max-width:960px){nav.links{background:#fff}.drop-menu,.sub-menu{position:static;box-shadow:none;border:0;display:grid;padding:4px 0 4px 16px}}
+
+/* ===== v2 contrast + mobile fix: never dark text on dark background ===== */
+:root{--muted:#3f4a5a;--text:#26245c}
+html,body{overflow-x:hidden;max-width:100%}
+body{color:#26245c}
+.card p,.lead,.hero p,.ticklist,.faq-a,.slide p{color:#3f4a5a}
+.card h3,.h2,h1,h2,h3{color:#26245c}
+.hero-badge,.hero-badge div,.chip{color:#26245c}
+.btn{color:#26245c;min-height:44px}
+.btn.primary{color:#fff}
+.pill{color:#8f0f2e;background:rgba(223,1,58,.12)}
+.stat span{color:#3f4a5a}
+.slide{color:#26245c}.slide .who{color:#b8302a}
+footer,footer p,footer a{color:#d7d9f2}footer h4{color:#fff}
+.toast{color:#fff}.toast p{color:#d7d9f2}
+#announce,.topbar,.topbar a{color:#fff}
+.marquee-track{color:#fff}
+.modal-box{color:#26245c}.modal-box p{color:#3f4a5a}
+input,select,textarea{color:#26245c;background:#fff;font-size:16px;min-height:44px}
+label{color:#8f0f2e}
+img{max-width:100%;height:auto}
+.thumb img,.card .thumb img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover}
+.split img.round,.hero-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.client-logo img{object-fit:contain!important;aspect-ratio:auto}
+a,button{-webkit-tap-highlight-color:transparent}
+nav.links a,.filters button,.faq-q,.admin-tabs button{min-height:44px}
+.admin-table{min-width:640px}
+@media(max-width:900px){
+ .wrap{width:94%}.hero{padding:64px 0 56px}.section{padding:64px 0}
+ .hero-grid,.split{grid-template-columns:1fr;gap:30px}
+ .g3,.g4{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:clamp(36px,9vw,56px)}
+ .rotator{min-width:0}
+ .float-actions{right:12px;bottom:12px}
+ .float-actions a,.float-actions button{width:50px;height:50px}
+ #toasts{width:calc(100vw - 24px);right:12px;top:12px}
+}
+@media(max-width:640px){
+ .g2,.g3,.g4,form.enquiry,.foot{grid-template-columns:1fr}
+ .stats,.process{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:48px 0 44px}.section{padding:52px 0}
+ .hero h1{font-size:clamp(34px,10.5vw,46px)}
+ .hero p,.lead{font-size:16px}
+ .hero-cta .btn{width:100%;justify-content:center}
+ .hero-meta{gap:16px}.chip{display:none}
+ .card{padding:22px}.slide{padding:26px 20px}.cta-band{padding:34px 20px}
+ .logo-text{font-size:28px}
+ .topbar-in{justify-content:center;text-align:center}
+ .modal{padding:12px}.modal-box{padding:28px 20px}
+ .newsletter-sec input{max-width:100%!important;width:100%}
+ .filters button{flex:1 1 auto}
+}
+@media(max-width:420px){
+ .stats{grid-template-columns:1fr 1fr;gap:12px}
+ .stats .stat b{width:84px;height:84px;font-size:26px}
+ .h2{font-size:30px}
+ .float-actions a,.float-actions button{width:46px;height:46px}
+}
+</style>
+</head>
+<body>
+<div id="preloader"><div class="loader-ring">A</div><div style="letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:#ffd98a">Anbc Events</div></div>
+<div id="progress"></div>
+<div class="topbar"><div class="wrap topbar-in"><span><a href="tel:+01149148527">+011 49148527</a> &nbsp;|&nbsp; <a data-tel href="tel:+918800000142">+91 88000 00142</a> &nbsp;|&nbsp; <a data-mail href="mailto:info@anbcevents.com">info@anbcevents.com</a></span><span data-content="hours">Mon-Sat: 10AM - 7PM, Sunday: Closed</span></div></div>
+<div id="announce" style="display:none"><span></span><button id="annClose" aria-label="Dismiss announcement">&times;</button></div>
+<header class="nav"><div class="wrap nav-in">
+<a class="logo" href="index.html"><span class="logo-text">anbc<span class="logo-swoosh"></span><small>A N BUSINESS CENTER</small><em>Advancement through technology</em></span></a>
+<nav class="links" id="navLinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="portfolio.html">Portfolio</a><a href="blogs.html">Blogs</a>
+<span class="nav-drop"><a href="services.html">Services &#9662;</a><span class="drop-menu">
+<a href="corporate-events.html">Corporate Events</a><a href="product-launch.html">Product Launch</a>
+<a href="exhibitions.html">Exhibitions</a>
+<span class="drop-sub"><a href="branding.html">Branding &#9656;</a><span class="sub-menu">
+<a href="metro-branding.html">Metro Branding</a><a href="rwa-branding.html">RWA Branding</a>
+<a href="auto-branding.html">Auto Branding</a><a href="umbrella-branding.html">Umbrella Branding</a>
+<a href="bus-stop-branding.html">Bus Stop Branding</a></span></span>
+<a href="road-show.html">Road Show</a><a href="employee-engagement.html">Employee / Clients Engagement</a>
+</span></span><a href="contact.html">Contact us</a><a href="admin.html">Admin</a></nav>
+<a class="btn primary small nav-cta magnetic" href="contact.html">Plan Your Event</a>
+<button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+</div></header>
+<main>
+<!-- ===== SECTION: Section (edit text/images in this block, or use Admin Panel) ===== -->
+<section class="hero"><canvas id="particles"></canvas><div class="orb a"></div><div class="orb b"></div>
+<div class="wrap hero-grid"><div>
+<span class="eyebrow">Terms and Conditions</span><h1>Terms and Conditions - <span class="grad">Anbc Events</span></h1>
+<p style="margin-top:16px" data-content="heroSub">Last updated by the Anbc Events team. This text is managed from the Admin Panel (Content Editor).</p>
+<div class="hero-cta"><a class="btn primary magnetic" href="contact.html" data-content="heroButton1">Plan Your Event</a><a class="btn magnetic" href="portfolio.html" data-content="heroButton2">See Our Work</a></div>
+<div class="hero-meta"><span><b data-setting="statsClients">400</b>Happy Clients</span><span><b data-setting="statsStates">28</b>States Covered</span><span><b data-setting="statsSupport">1463</b>Hours Of Support</span><span><b>Pan India</b>Execution</span></div>
+</div><div style="position:relative"><div class="chip c1">Delhi HQ</div><div class="chip c2">Pan India</div>
+<div class="hero-card"><img data-media-img data-media-key="media-hero" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgODAwIDUwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYTc4YmZhIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNlYzQ4OTkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNhOGEiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii43IiBjeT0iLjIiIHI9Ii45Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iIzBhMGUyNCIvPjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNTAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuODIiLz48cG9seWdvbiBwb2ludHM9IjEyMCwwIDMwLDUwMCAyNTAsNTAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIwLjE2Ii8+PHBvbHlnb24gcG9pbnRzPSIzMDAsMCAyMTAsNTAwIDQzMCw1MDAiIGZpbGw9InVybCgjZykiIG9wYWNpdHk9IjAuMTYiLz48cG9seWdvbiBwb2ludHM9IjUwMCwwIDQxMCw1MDAgNjMwLDUwMCIgZmlsbD0idXJsKCNnKSIgb3BhY2l0eT0iMC4xNiIvPjxwb2x5Z29uIHBvaW50cz0iNjgwLDAgNTkwLDUwMCA4MTAsNTAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIwLjE2Ii8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjcikiLz48Y2lyY2xlIGN4PSIyOTYiIGN5PSI2OCIgcj0iMiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4yNSIvPjxjaXJjbGUgY3g9IjM0OSIgY3k9Ijk3IiByPSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjM3Ii8+PGNpcmNsZSBjeD0iNDAyIiBjeT0iMTI2IiByPSI0IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ5Ii8+PGNpcmNsZSBjeD0iNDU1IiBjeT0iMTU1IiByPSI1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYxIi8+PGNpcmNsZSBjeD0iNTA4IiBjeT0iMTg0IiByPSIyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjczIi8+PGNpcmNsZSBjeD0iNTYxIiBjeT0iMjEzIiByPSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjI1Ii8+PGNpcmNsZSBjeD0iNjE0IiBjeT0iMjQyIiByPSI0IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjM3Ii8+PGNpcmNsZSBjeD0iNjY3IiBjeT0iMjcxIiByPSI1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ5Ii8+PGNpcmNsZSBjeD0iNzIwIiBjeT0iMzAwIiByPSIyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYxIi8+PGNpcmNsZSBjeD0iNzczIiBjeT0iMzI5IiByPSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjczIi8+PGNpcmNsZSBjeD0iMjYiIGN5PSIzNTgiIHI9IjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMjUiLz48Y2lyY2xlIGN4PSI3OSIgY3k9IjM4NyIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4zNyIvPjxjaXJjbGUgY3g9IjEzMiIgY3k9IjQxNiIgcj0iMiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40OSIvPjxjaXJjbGUgY3g9IjE4NSIgY3k9IjI1IiByPSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYxIi8+PGNpcmNsZSBjeD0iMjM4IiBjeT0iNTQiIHI9IjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzMiLz48Y2lyY2xlIGN4PSIyOTEiIGN5PSI4MyIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4yNSIvPjxjaXJjbGUgY3g9IjM0NCIgY3k9IjExMiIgcj0iMiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4zNyIvPjxjaXJjbGUgY3g9IjM5NyIgY3k9IjE0MSIgcj0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40OSIvPjxjaXJjbGUgY3g9IjQ1MCIgY3k9IjE3MCIgcj0iNCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42MSIvPjxjaXJjbGUgY3g9IjUwMyIgY3k9IjE5OSIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43MyIvPjxjaXJjbGUgY3g9IjU1NiIgY3k9IjIyOCIgcj0iMiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4yNSIvPjxjaXJjbGUgY3g9IjYwOSIgY3k9IjI1NyIgcj0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4zNyIvPjxjaXJjbGUgY3g9IjY2MiIgY3k9IjI4NiIgcj0iNCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40OSIvPjxjaXJjbGUgY3g9IjcxNSIgY3k9IjMxNSIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42MSIvPjxjaXJjbGUgY3g9Ijc2OCIgY3k9IjM0NCIgcj0iMiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43MyIvPjxjaXJjbGUgY3g9IjIxIiBjeT0iMzczIiByPSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjI1Ii8+PHJlY3QgeD0iNDAiIHk9IjQzMiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjY4IiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMTAiLz48cmVjdCB4PSIxMjYiIHk9IjM5NSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjEwNSIgcng9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjEwIi8+PHJlY3QgeD0iMjEyIiB5PSIzNTgiIHdpZHRoPSI0NiIgaGVpZ2h0PSIxNDIiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMCIvPjxyZWN0IHg9IjI5OCIgeT0iMzIxIiB3aWR0aD0iNDYiIGhlaWdodD0iMTc5IiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMTAiLz48cmVjdCB4PSIzODQiIHk9IjQzNCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjY2IiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMTAiLz48cmVjdCB4PSI0NzAiIHk9IjM5NyIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjEwMyIgcng9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjEwIi8+PHJlY3QgeD0iNTU2IiB5PSIzNjAiIHdpZHRoPSI0NiIgaGVpZ2h0PSIxNDAiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMCIvPjxyZWN0IHg9IjY0MiIgeT0iMzIzIiB3aWR0aD0iNDYiIGhlaWdodD0iMTc3IiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMTAiLz48cmVjdCB4PSI3MjgiIHk9IjQzNiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMTAiLz48cGF0aCBkPSJNOTAgNDEwIFE0MDAgMjUwIDcxMCA0MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuNjUiLz48cGF0aCBkPSJNOTAgNDQwIFE0MDAgMzAwIDcxMCA0NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZDk4YSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjE4NSIgcj0iNzQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjE4NSIgcj0iNTQiIGZpbGw9IiMwYTBlMjQiIG9wYWNpdHk9Ii4yOCIvPjx0ZXh0IHg9IjQwMCIgeT0iMTc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iI2ZmZiIgZm9udC13ZWlnaHQ9ImJvbGQiPkxldCBVcyBUYWxrPC90ZXh0Pjx0ZXh0IHg9IjQwMCIgeT0iMjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiNmZmU5YjgiPkFOQkMgRVZFTlRTPC90ZXh0Pjwvc3ZnPg==" alt="Anbc Events premium event production artwork">
+<div class="hero-badge"><strong>Terms and Conditions</strong><div style="color:var(--muted);font-size:14px">Anbc Events, E-261 Lajpat Nagar, New Delhi-110024.</div></div></div>
+</div></div></section>
+<div class="marquee"><div class="marquee-track"><span>Branding</span><span style="color:#ec4899">&#10022;</span><span>Product Launch</span><span style="color:#ec4899">&#10022;</span><span>Corporate Events</span><span style="color:#ec4899">&#10022;</span><span>Conferences</span><span style="color:#ec4899">&#10022;</span><span>Exhibitions</span><span style="color:#ec4899">&#10022;</span><span>Engagement</span><span style="color:#ec4899">&#10022;</span><span>Celebrations</span><span style="color:#ec4899">&#10022;</span><span>Pan India</span><span style="color:#ec4899">&#10022;</span><span>Branding</span><span style="color:#ec4899">&#10022;</span><span>Product Launch</span><span style="color:#ec4899">&#10022;</span><span>Corporate Events</span><span style="color:#ec4899">&#10022;</span><span>Conferences</span><span style="color:#ec4899">&#10022;</span><span>Exhibitions</span><span style="color:#ec4899">&#10022;</span><span>Engagement</span><span style="color:#ec4899">&#10022;</span><span>Celebrations</span><span style="color:#ec4899">&#10022;</span><span>Pan India</span><span style="color:#ec4899">&#10022;</span></div></div>
+<!-- ===== SECTION: Section (edit text/images in this block, or use Admin Panel) ===== -->
+<section class="section"><div class="wrap" style="max-width:860px"><div class="card reveal"><h2 class="h2" style="font-size:34px">Terms and Conditions</h2><p data-content="termsText" style="white-space:pre-line"></p><p style="margin-top:20px">Questions: <a href="mailto:info@anbcevents.com" style="color:#df013a;font-weight:800">info@anbcevents.com</a> | <a href="tel:+918800000142" style="color:#df013a;font-weight:800">+91 88000 00142</a></p></div></div></section>
+<!-- ===== SECTION: Section (edit text/images in this block, or use Admin Panel) ===== -->
+<section class="section"><div class="wrap"><div class="cta-band reveal">
+<span class="eyebrow" style="justify-content:center">Hurry Up, Contact Us</span>
+<h2 class="h2">Let us make your events memorable<br>and <span class="grad">unforgettable.</span></h2>
+<p class="lead" style="margin:0 auto">Call <a data-tel href="tel:+918800000142" style="color:#b8302a;font-weight:800" data-setting="phone">+91 88000 00142</a> or send an enquiry and our 24/7 team will take it from there.</p>
+<div style="margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn primary magnetic" href="contact.html">Start Planning</a><a class="btn magnetic" href="services.html">Explore Services</a></div>
+</div></div></section></main>
+<section class="section newsletter-sec" id="newsletterSec"><div class="wrap"><div class="cta-band reveal">
+<span class="eyebrow" style="justify-content:center">Stay Updated</span>
+<h2 class="h2">Join Our Newsletter</h2>
+<p class="lead" style="margin:0 auto">Event ideas, offers and brand promotion insights from Anbc Events, straight to your inbox.</p>
+<form id="newsletterForm" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px">
+<input name="newsletterEmail" type="email" required placeholder="Your email address" aria-label="Email address for newsletter" style="max-width:380px"><span style="position:absolute;left:-9999px" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></span>
+<button class="btn primary magnetic" type="submit">Subscribe</button></form>
+</div></div></section>
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="logo" href="index.html"><span class="logo-text">anbc<span class="logo-swoosh"></span><small>A N BUSINESS CENTER</small><em>Advancement through technology</em></span></a>
+<p style="margin-top:18px" data-content="footerAbout">Best event management company in Delhi, India. Headquartered in Lajpat Nagar, Delhi, and operable Pan India for corporate events, branding, conferences, exhibitions and celebrations.</p></div>
+<div><h4 data-content="footerExploreTitle">Useful Links</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="clients.html">Clients</a><a href="faq.html">FAQ</a><a href="offers.html">Offers</a><a href="contact.html">Contact</a><a href="admin.html">Admin Panel</a></div>
+<div><h4 data-content="footerServicesTitle">Our Services</h4><a href="services.html">Branding</a><a href="services.html">Product Launch</a><a href="services.html">Corporate Events</a><a href="services.html">Conference and Seminars</a><a href="services.html">Exhibitions</a><a href="services.html">Employee / Client Engagement</a></div>
+<div><h4 data-content="footerContactTitle">Social Networks</h4><p data-setting="address">E-261, Lajpat Nagar, New Delhi-110024</p>
+<a data-tel href="tel:+918800000142" data-setting="phone">+91 88000 00142</a>
+<a href="tel:+01149148527" data-setting="phone2">+011 49148527</a>
+<a data-mail href="mailto:info@anbcevents.com" data-setting="email">info@anbcevents.com</a>
+<p style="margin-top:14px"><a href="https://twitter.com/AnbcEvents" target="_blank" rel="noopener">Twitter</a>
+<a href="https://facebook.com/AnbcEvents" target="_blank" rel="noopener">Facebook</a>
+<a href="https://instagram.com/anbcevents" target="_blank" rel="noopener">Instagram</a>
+<a href="https://linkedin.com/company/anbc-events" target="_blank" rel="noopener">LinkedIn</a></p>
+<p data-content="hours">Mon-Sat: 10AM - 7PM, Sunday: Closed</p></div>
+</div>
+<div style="border-top:1px solid var(--line);margin-top:42px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:14px">
+<span>&copy; <span id="year"></span> <span data-setting="siteName">Anbc Events</span>. All rights reserved.</span>
+<span>Anbc Events - Advancement Through Technology</span>
+<span data-content="footerText">Delhi HQ. Pan India execution.</span></div>
+</div></footer>
+<div class="float-actions">
+<a class="fa-wa" data-wa href="https://wa.me/918800000142" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></a>
+<a class="fa-call" data-tel href="tel:+918800000142" aria-label="Call Anbc Events"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+<button class="fa-top" id="toTop" aria-label="Back to top">&#8593;</button>
+</div>
+<div class="modal" id="blogModal" role="dialog" aria-modal="true" aria-label="Blog article"><div class="modal-box" style="width:min(760px,100%);text-align:left;max-height:86vh;overflow:auto">
+<span class="pill" id="blogCat"></span><h3 class="serif" id="blogTitle" style="font-size:32px;margin:14px 0 8px"></h3>
+<p class="muted" id="blogMeta" style="color:#6c757d;font-size:14px"></p><div id="blogBody" style="margin-top:16px;line-height:1.8"></div>
+<button class="btn small" style="margin-top:22px" onclick="document.getElementById('blogModal').classList.remove('open')">Close Article</button></div></div>
+<div id="printSummary" style="display:none"></div>
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+<div class="modal" id="offerModal"><div class="modal-box">
+<span class="pill">Special Offer</span><h3 class="serif" style="font-size:34px;margin:16px 0 10px">Free on-site photographer</h3>
+<p style="color:var(--muted)"></p>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px">
+<a class="btn primary magnetic" href="contact.html">Claim This Offer</a>
+<button class="btn" id="offerClose">Maybe Later</button></div></div></div>
+<div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image preview"><div class="modal-box" style="width:min(820px,100%)">
+<img alt="Portfolio glimpse"><p style="margin-top:16px;color:var(--gold2);font-weight:800"></p>
+<button class="btn small" style="margin-top:18px" onclick="document.getElementById('lightbox').classList.remove('open')">Close</button>
+</div></div>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaP_v6_8VuFI1GIfQQ88WWF2WHqf37fstTksAG4VaMZ9k9gbZ4-x-JUy6DNCRmN0wcXA/exec"; /* Paste your Google Apps Script Web App URL here, or set it in Admin > Settings. */
+const SHARED_FALLBACK="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgODAwIDUwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjViOTQyIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTFiNGIiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii43IiBjeT0iLjIiIHI9Ii45Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iIzBhMGUyNCIvPjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNTAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIuODIiLz48cG9seWdvbiBwb2ludHM9IjEyMCwwIDMwLDUwMCAyNTAsNTAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIwLjE2Ii8+PHBvbHlnb24gcG9pbnRzPSIzMDAsMCAyMTAsNTAwIDQzMCw1MDAiIGZpbGw9InVybCgjZykiIG9wYWNpdHk9IjAuMTYiLz48cG9seWdvbiBwb2ludHM9IjUwMCwwIDQxMCw1MDAgNjMwLDUwMCIgZmlsbD0idXJsKCNnKSIgb3BhY2l0eT0iMC4xNiIvPjxwb2x5Z29uIHBvaW50cz0iNjgwLDAgNTkwLDUwMCA4MTAsNTAwIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIwLjE2Ii8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjcikiLz48Y2lyY2xlIGN4PSIxMTEiIGN5PSIxODMiIHI9IjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMjUiLz48Y2lyY2xlIGN4PSIxNjQiIGN5PSIyMTIiIHI9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzciLz48Y2lyY2xlIGN4PSIyMTciIGN5PSIyNDEiIHI9IjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDkiLz48Y2lyY2xlIGN4PSIyNzAiIGN5PSIyNzAiIHI9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjEiLz48Y2lyY2xlIGN4PSIzMjMiIGN5PSIyOTkiIHI9IjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzMiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzMjgiIHI9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMjUiLz48Y2lyY2xlIGN4PSI0MjkiIGN5PSIzNTciIHI9IjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzciLz48Y2lyY2xlIGN4PSI0ODIiIGN5PSIzODYiIHI9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDkiLz48Y2lyY2xlIGN4PSI1MzUiIGN5PSI0MTUiIHI9IjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjEiLz48Y2lyY2xlIGN4PSI1ODgiIGN5PSIyNCIgcj0iMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43MyIvPjxjaXJjbGUgY3g9IjY0MSIgY3k9IjUzIiByPSI0IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjI1Ii8+PGNpcmNsZSBjeD0iNjk0IiBjeT0iODIiIHI9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzciLz48Y2lyY2xlIGN4PSI3NDciIGN5PSIxMTEiIHI9IjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDkiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTQwIiByPSIzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYxIi8+PGNpcmNsZSBjeD0iNTMiIGN5PSIxNjkiIHI9IjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzMiLz48Y2lyY2xlIGN4PSIxMDYiIGN5PSIxOTgiIHI9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMjUiLz48Y2lyY2xlIGN4PSIxNTkiIGN5PSIyMjciIHI9IjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzciLz48Y2lyY2xlIGN4PSIyMTIiIGN5PSIyNTYiIHI9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDkiLz48Y2lyY2xlIGN4PSIyNjUiIGN5PSIyODUiIHI9IjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjEiLz48Y2lyY2xlIGN4PSIzMTgiIGN5PSIzMTQiIHI9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzMiLz48Y2lyY2xlIGN4PSIzNzEiIGN5PSIzNDMiIHI9IjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMjUiLz48Y2lyY2xlIGN4PSI0MjQiIGN5PSIzNzIiIHI9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzciLz48Y2lyY2xlIGN4PSI0NzciIGN5PSI0MDEiIHI9IjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDkiLz48Y2lyY2xlIGN4PSI1MzAiIGN5PSIxMCIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42MSIvPjxjaXJjbGUgY3g9IjU4MyIgY3k9IjM5IiByPSIyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjczIi8+PGNpcmNsZSBjeD0iNjM2IiBjeT0iNjgiIHI9IjMiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSI0MCIgeT0iNDM3IiB3aWR0aD0iNDYiIGhlaWdodD0iNjMiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMCIvPjxyZWN0IHg9IjEyNiIgeT0iNDAwIiB3aWR0aD0iNDYiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMTAiLz48cmVjdCB4PSIyMTIiIHk9IjM2MyIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjEzNyIgcng9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjEwIi8+PHJlY3QgeD0iMjk4IiB5PSIzMjYiIHdpZHRoPSI0NiIgaGVpZ2h0PSIxNzQiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMCIvPjxyZWN0IHg9IjM4NCIgeT0iNDM5IiB3aWR0aD0iNDYiIGhlaWdodD0iNjEiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMCIvPjxyZWN0IHg9IjQ3MCIgeT0iNDAyIiB3aWR0aD0iNDYiIGhlaWdodD0iOTgiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMCIvPjxyZWN0IHg9IjU1NiIgeT0iMzY1IiB3aWR0aD0iNDYiIGhlaWdodD0iMTM1IiByeD0iMTAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMTAiLz48cmVjdCB4PSI2NDIiIHk9IjMyOCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjE3MiIgcng9IjEwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjEwIi8+PHJlY3QgeD0iNzI4IiB5PSIyOTEiIHdpZHRoPSI0NiIgaGVpZ2h0PSIyMDkiIHJ4PSIxMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMCIvPjxwYXRoIGQ9Ik05MCA0MTAgUTQwMCAyNTAgNzEwIDQxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii42NSIvPjxwYXRoIGQ9Ik05MCA0NDAgUTQwMCAzMDAgNzEwIDQ0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkOThhIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii44Ii8+PGNpcmNsZSBjeD0iNDAwIiBjeT0iMTg1IiByPSI3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii44Ii8+PGNpcmNsZSBjeD0iNDAwIiBjeT0iMTg1IiByPSI1NCIgZmlsbD0iIzBhMGUyNCIgb3BhY2l0eT0iLjI4Ii8+PHRleHQgeD0iNDAwIiB5PSIxNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjMwIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iYm9sZCI+QU5CQzwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSI0IiBmaWxsPSIjZmZlOWI4Ij5FVkVOVFM8L3RleHQ+PC9zdmc+";
+const SEED = {"settings":{"siteName":"Anbc Events","tagline":"Advancement Through Technology","heroHeading":"GROW YOUR BUSINESS WITH US","heroSub":"Best event management company in Delhi, India. From a pin to an aeroplane, we plan, produce and execute corporate events, brand activations, conferences, exhibitions and celebrations across India.","phone":"+91 88000 00142","phone2":"+011 49148527","email":"info@anbcevents.com","address":"E-261, Lajpat Nagar, New Delhi-110024","statsClients":"400","statsStates":"28","statsSupport":"1463","statsTeam":"15","appsScriptUrl":"https://script.google.com/macros/s/AKfycbxaP_v6_8VuFI1GIfQQ88WWF2WHqf37fstTksAG4VaMZ9k9gbZ4-x-JUy6DNCRmN0wcXA/exec","adminPassword":"anbc@123","whatsapp":"918800000142","hours":"Mon-Sat: 10AM - 7PM, Sunday: Closed","facebook":"https://facebook.com/AnbcEvents","instagram":"https://instagram.com/anbcevents","linkedin":"https://linkedin.com/company/anbc-events","youtube":"","twitter":"https://twitter.com/AnbcEvents","footerText":"Delhi HQ. Pan India execution.","privacyText":"Anbc Events respects your privacy. Enquiry and newsletter details you share (name, phone, email, event details) are used only to respond to you, plan your event and send updates you asked for. Data is stored in our private Google Sheet via Google Apps Script and is never sold. To access or delete your data, email info@anbcevents.com or call +91 88000 00142.","termsText":"By using this website and sending an enquiry, you agree that Anbc Events may contact you about your event. Quotes are estimates until confirmed in writing with scope, date and payment terms. Event dates are blocked only after advance payment confirmation. Cancellation and rescheduling terms are shared in your written proposal. Content and images on this site belong to Anbc Events or their respective owners.","navExtra":"","footerAbout":"Best event management company in Delhi, India. Headquartered in Lajpat Nagar, Delhi, and operable Pan India for corporate events, branding, conferences, exhibitions and celebrations.","footerExploreTitle":"Useful Links","footerServicesTitle":"Our Services","footerContactTitle":"Social Networks","why1Text":"Our team works 24/7 to manually handle all client communication. Whenever you need us, before, during or after the event, we are one call away.","why2Text":"An experienced and trusted event management company that has served lots of clients with satisfying results across corporate, brand and celebration events.","why3Text":"High-quality, timely and reliable services at the best possible price, backed by a wide vendor and venue network across the industry.","why4Text":"Be relieved of the stress of planning and executing a large event. We handle everything from the first brief to the final wrap-up.","seoTitle":"","seoDescription":"","heroButton1":"Get a Quote","heroButton2":"See Our Work","aboutText":"With 12 years of experience, Anbc Event is a recognised and trusted service active in every field of event organisation, backed by a wide network in the industry.","why1Title":"24/7 Communication","why2Title":"Experienced","why3Title":"Quality Service","why4Title":"Convenience","ceoName":"Vivek Nainwal","ceoRole":"CEO and Founder","ceoMessage":"With experience of more than 5 years in event management, Vivek leads Anbc Events with one promise: the best management for all types of events, assisting clients from nothing to everything.","themePrimary":"#df013a","themeAccent":"#26245c","themeBg":"#f5f9fc","fontBody":"","fontDisplay":"","themeSurface":"","themeText":"","gradientPreset":"","radius":"22","animSpeed":"1","motionOn":"yes","particleDensity":"90","cursorGlow":"no","announcementBar":"yes","offerPopup":"yes","offerDelay":"6500","toastPosition":"top-right","toastDuration":"5200","floatingButtons":"yes","marqueeText":"","navHidden":"","sectionOrder":"","logoText":"anbc","logoImage":"","faviconImage":"","metaKeywords":"","ogImage":"","gaId":"","pixelId":"","customCss":"","customJs":"","customHead":"","maintenanceMode":"no","maintenanceMessage":"We are updating our website. Please call us for enquiries.","enquiryNotifyEmail":"","sessionTimeout":"120","featureEnquiry":"yes","featureOffers":"yes","featureFaq":"yes","autoplaySlider":"yes","featureLightbox":"yes","featureCounters":"yes","featurePreloader":"yes"},"services":[],"portfolio":[],"testimonials":[],"faqs":[],"notifications":[{"id":"nt-1","type":"announcement","title":"Now booking Pan India","message":"Corporate events, brand activations and celebrations across India. Call +91 88000 00142 to plan your date.","active":"yes"},{"id":"nt-2","type":"offer","title":"Free on-site photographer","message":"Book your event with Anbc Events and get our on-site photographer service included. Share your date and our team will call you back.","active":"yes"},{"id":"nt-3","type":"info","title":"Welcome to Anbc Events","message":"Advancement Through Technology. Explore our services and portfolio, or send an enquiry in under a minute.","active":"yes"}],"media":[{"id":"media-hero","title":"Hero Banner","category":"Hero","description":"Main hero banner photo shown at the top of pages. Replace with your best original event photo.","alt":"Hero Banner - Anbc Events","image":"","seedImage":"","order":1,"active":"yes","visible":"yes","fallback":""},{"id":"media-about","title":"About Us Photo","category":"About","description":"About section photo representing the Anbc Events team and work.","alt":"About Us Photo - Anbc Events","image":"","seedImage":"","order":2,"active":"yes","visible":"yes","fallback":""},{"id":"media-ceo","title":"CEO Photo - Vivek Nainwal","category":"Team","description":"Photo of Vivek Nainwal, CEO and Founder.","alt":"CEO Photo - Vivek Nainwal - Anbc Events","image":"","seedImage":"","order":3,"active":"yes","visible":"yes","fallback":""},{"id":"media-panindia","title":"Pan India Photo","category":"About","description":"Pan India presence artwork (original pan-india.png is missing on the old server; generated artwork used, replace anytime in Admin).","alt":"Pan India Photo - Anbc Events","image":"","seedImage":"","order":4,"active":"yes","visible":"yes","fallback":"","original":""},{"id":"media-contact","title":"Contact Page Photo","category":"Contact","description":"Contact and FAQ page banner photo.","alt":"Contact Page Photo - Anbc Events","image":"","seedImage":"","order":5,"active":"yes","visible":"yes","fallback":""}],"offers":[],"clients":[],"timeline":[],"blogs":[],"servicePages":[],"originals":{}};
+const LS_KEY="anbc_data_v1", LS_ENQ="anbc_enquiries_v1";
+let DB=JSON.parse(JSON.stringify(SEED));
+try{const local=JSON.parse(localStorage.getItem(LS_KEY)||"null"); if(local) DB=mergeData(DB,local);}catch(e){}
+function mergeData(base,over){const out=JSON.parse(JSON.stringify(base)); if(!over) return out;
+  if(over.settings) out.settings=Object.assign({},out.settings,over.settings);
+  if(over.originals) out.originals=Object.assign({},out.originals||{},over.originals);
+  ["services","portfolio","testimonials","faqs","notifications","media","offers","blogs","clients","timeline","servicePages"].forEach(k=>{if(Array.isArray(over[k])&&over[k].length){const seedById={};(base[k]||[]).forEach(x=>seedById[x.id]=x);out[k]=over[k].map(x=>{const s=seedById[x.id];if(s&&!x.image&&s.image)x=Object.assign({},x,{image:s.image});if(s&&!x.original&&s.original)x=Object.assign({},x,{original:s.original});return x;});}}); return out;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function appsUrl(){return (localStorage.getItem("anbc_apps_url")||DB.settings.appsScriptUrl||(typeof SITE_CONFIG!=="undefined"?SITE_CONFIG.appsScriptUrl:"")||APPS_SCRIPT_URL||"").trim();}
+function toast(type,title,message,ms){const box=document.getElementById("toasts"); if(!box) return;
+  const st=(DB&&DB.settings)||{}; ms=ms||parseInt(st.toastDuration||"5200",10);
+  if(st.toastPosition==="bottom-right"){box.style.top="auto";box.style.bottom="18px";}
+  else if(st.toastPosition==="top-left"){box.style.right="auto";box.style.left="18px";}
+  else if(st.toastPosition==="bottom-left"){box.style.top="auto";box.style.bottom="18px";box.style.right="auto";box.style.left="18px";}
+  const el=document.createElement("div"); el.className="toast "+type;
+  el.innerHTML='<button aria-label="Close">&times;</button><b>'+esc(title)+'</b><p>'+esc(message)+'</p>';
+  el.querySelector("button").onclick=()=>el.remove(); box.appendChild(el);
+  setTimeout(()=>{el.style.opacity="0";el.style.transition="opacity .4s";setTimeout(()=>el.remove(),420);},ms||5200);}
+const ICONS=['<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>','<path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-6h6v6"/>','<path d="M4 5h16v11H4z"/><path d="M12 16v4M8 20h8"/>','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/>','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.2c2.7.2 4.7 1.7 5.4 4.8"/>'];
+function icon(i){return '<div class="icon"><svg viewBox="0 0 24 24">'+ICONS[i%ICONS.length]+'</svg></div>';}
+function resolveImg(v){v=v||"";if(v.indexOf("orig:")===0)return (DB.originals||{})[v.slice(5)]||SHARED_FALLBACK;return v;}
+function safeImg(x){var v=resolveImg((x&&x.image)||"");return (v.indexOf("data:")===0||v.indexOf("https://")===0)?v:SHARED_FALLBACK;}
+function safeFallback(x){var v=(x&&x.fallback)||"";return (v.indexOf("data:")===0||v.indexOf("https://")===0)?v:SHARED_FALLBACK;}
+function origAttr(x){return (x&&x.original)?' data-original="'+esc(x.original)+'"':"";}
+function activeOnly(a){return (a||[]).filter(x=>String(x.active||"yes").toLowerCase()!=="no");}
+
+function applySettingsExtras(s){
+  const root=document.documentElement.style;
+  if(s.themePrimary) root.setProperty("--gold",s.themePrimary);
+  if(s.themeAccent) root.setProperty("--violet",s.themeAccent);
+  if(s.themeBg) root.setProperty("--bg",s.themeBg);
+  if(s.fontBody) root.setProperty("--font-body",s.fontBody);
+  if(s.fontDisplay) root.setProperty("--font-display",s.fontDisplay);
+  document.querySelectorAll("[data-content]").forEach(el=>{const k=el.getAttribute("data-content"); if(s[k]) el.textContent=s[k];});
+  document.querySelectorAll("[data-agency-credit]").forEach(el=>el.remove());
+  if(s.seoTitle && document.title.indexOf("Admin")===-1) document.title=s.seoTitle;
+  const md=document.querySelector('meta[name="description"]'); if(md&&s.seoDescription) md.setAttribute("content",s.seoDescription);
+  /* Media Library: base64 fallback shows first; imported original
+     base64 from Google Sheets swaps in when available. */
+  const media=activeOnly(DB.media||[]).slice().sort((a,b)=>(+a.order||0)-(+b.order||0));
+  function swapImg(img,rec){if(!rec)return;var v=resolveImg(rec.image||"");
+    if(v.indexOf("data:")===0||v.indexOf("https://")===0){img.onerror=function(){img.onerror=null;img.src=SHARED_FALLBACK;};img.src=v;}
+    if(rec.alt)img.alt=rec.alt; if(rec.description)img.title=rec.description;}
+  document.querySelectorAll("img[data-orig-key]").forEach(img=>{var v=resolveImg("orig:"+img.getAttribute("data-orig-key"));if(v&&v!==SHARED_FALLBACK)img.src=v;});
+  document.querySelectorAll("img[data-media-key],img[data-media-img],img[data-original]").forEach(img=>{
+    var key=img.getAttribute("data-media-key"),orig=img.getAttribute("data-original");
+    var rec=(key&&media.find(m=>m.id===key))||(orig&&media.find(m=>m.original===orig))||
+      media.find(m=>m.seedImage&&m.seedImage===img.getAttribute("src"));
+    swapImg(img,rec);});
+  document.querySelectorAll('[data-render="media-gallery"]').forEach(box=>{
+    box.innerHTML=media.map(m=>'<article class="card reveal in"><div class="thumb"><img src="'+safeImg(m)+'" data-fallback="'+safeFallback(m)+'" alt="'+esc(m.alt||m.title)+'" loading="lazy"></div><span class="pill">'+esc(m.category)+'</span><h3>'+esc(m.title)+'</h3><p>'+esc(m.description)+'</p></article>').join("");});
+  document.querySelectorAll('[data-render="offers"]').forEach(box=>{
+    const today=new Date().toISOString().slice(0,10);
+    const list=activeOnly(DB.offers||[]).filter(o=>(!o.startDate||o.startDate<=today)&&(!o.endDate||o.endDate>=today));
+    box.innerHTML=list.length?list.map(o=>'<article class="card reveal in" data-tilt>'+(o.image?'<div class="thumb"><img src="'+safeImg(o)+'" data-fallback="'+safeFallback(o)+'" alt="'+esc(o.title)+'" loading="lazy"></div>':"")+'<span class="pill">'+esc(o.badge||"Offer")+'</span><h3>'+esc(o.title)+'</h3><p>'+esc(o.description)+'</p>'+(o.validity?'<p style="margin-top:10px;color:#b8302a;font-weight:700">'+esc(o.validity)+'</p>':"")+'<p style="margin-top:18px"><a class="btn small primary" href="contact.html">Claim Offer</a></p></article>').join("")
+      :'<div class="card"><h3>No active offers right now</h3><p>Please check back soon, or contact us for a custom quote.</p></div>';});
+  /* ---- Super Admin settings applied on every public page ---- */
+  const isAdmin=location.pathname.indexOf("admin")>-1;
+  if(typeof SITE_CONFIG!=="undefined"){
+    if(SITE_CONFIG.showHeader===false){[".topbar","#announce","header.nav","footer","#newsletterSec"].forEach(sel=>{const el=document.querySelector(sel);if(el)el.style.display="none";});}
+    const strip=document.getElementById("slimStrip"); if(strip&&SITE_CONFIG.showSlimStrip===false) strip.style.display="none";
+    if(SITE_CONFIG.siteBaseUrl){document.querySelectorAll('a[href$=".html"]').forEach(a=>{
+      const file=a.getAttribute("href").split("?")[0]; const slug=(SITE_CONFIG.pageLinks||{})[file];
+      if(slug) a.href=SITE_CONFIG.siteBaseUrl.replace(/\/$/,"")+"/"+slug;});}
+  }
+  if(s.themeSurface) root.setProperty("--card",s.themeSurface);
+  if(s.themeText) root.setProperty("--text",s.themeText);
+  if(s.radius) root.setProperty("--radius",s.radius+"px");
+  if(s.gradientPreset){const presets={sunset:["#f5b942","#ec4899"],ocean:["#38bdf8","#6366f1"],emerald:["#34d399","#0ea5e9"],royal:["#a78bfa","#ec4899"],fire:["#f59e0b","#ef4444"]};
+    const pr=presets[s.gradientPreset]; if(pr){root.setProperty("--gold",pr[0]);root.setProperty("--pink",pr[1]);}}
+  if(String(s.motionOn||"yes")==="no"){const st=document.createElement("style");st.textContent="*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}";document.head.appendChild(st);}
+  else if(s.animSpeed){const st=document.createElement("style");st.textContent="*{animation-duration:calc(var(--ad,1s) * "+(2-parseFloat(s.animSpeed))+") } .marquee-track{animation-duration:"+(26/parseFloat(s.animSpeed))+"s}";document.head.appendChild(st);}
+  if(String(s.cursorGlow||"no")==="yes"&&!isAdmin){const glow=document.createElement("div");
+    glow.style.cssText="position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(245,185,66,.16),transparent 65%);transform:translate(-50%,-50%)";
+    document.body.appendChild(glow);addEventListener("mousemove",e=>{glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";});}
+  if(String(s.floatingButtons||"yes")==="no"){const fa=document.querySelector(".float-actions");if(fa)fa.style.display="none";}
+  if(String(s.announcementBar||"yes")==="no"){const bar=document.getElementById("announce");if(bar)bar.style.display="none";}
+  if(s.marqueeText){document.querySelectorAll(".marquee-track").forEach(t=>{t.innerHTML=s.marqueeText.split("|").map(x=>"<span>"+esc(x.trim())+'</span><span style="color:#ec4899">&#10022;</span>').join("").repeat(2);});}
+  if(s.navHidden){const hide=s.navHidden.split(",").map(x=>x.trim().toLowerCase());
+    document.querySelectorAll("nav.links a").forEach(a=>{if(hide.indexOf(a.textContent.trim().toLowerCase())>-1)a.style.display="none";});}
+  if(s.navExtra&&!window.__anbcNavExtra){window.__anbcNavExtra=true;const nav=document.getElementById("navLinks");
+    if(nav) s.navExtra.split(",").forEach(pair=>{const parts=pair.split("|");if(parts.length===2){const a=document.createElement("a");a.textContent=parts[0].trim();a.href=parts[1].trim();nav.appendChild(a);}});}
+  const statVals=[s.statsClients,s.statsStates,s.statsSupport,s.statsTeam];
+  document.querySelectorAll(".stat b[data-count]").forEach((el,i)=>{if(statVals[i])el.setAttribute("data-count",statVals[i]);});
+  if(String(s.featureOffers||"yes")==="no"){document.querySelectorAll('nav.links a[href="offers.html"]').forEach(a=>a.style.display="none");}
+  if(String(s.featureFaq||"yes")==="no"){document.querySelectorAll('[data-render="faqs"]').forEach(el=>el.innerHTML="<p>FAQs are temporarily hidden. Please contact us with your question.</p>");}
+  /* Homepage section show/hide + reorder (keys from section eyebrow text) */
+  const main=document.querySelector("main");
+  if(main){const secs=Array.from(main.children).filter(el=>el.tagName==="SECTION"||el.classList.contains("marquee"));
+    secs.forEach(sec=>{const eb=sec.querySelector(".eyebrow");const key=eb?eb.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-"):"hero";sec.setAttribute("data-section-key",key);
+      if(s["section_"+key]==="no") sec.style.display="none";});
+    if(s.sectionOrder){const order=s.sectionOrder.split(",").map(x=>x.trim()).filter(Boolean);
+      order.forEach(key=>{const sec=secs.find(x=>x.getAttribute("data-section-key")===key);if(sec)main.appendChild(sec);});}}
+  if(s.logoImage&&(s.logoImage.indexOf("data:")===0||s.logoImage.indexOf("https://")===0)){document.querySelectorAll(".logo-mark").forEach(el=>{el.innerHTML='<img src="'+esc(s.logoImage)+'" alt="logo" style="width:100%;height:100%;object-fit:cover;border-radius:14px">';});}
+  else if(s.logoText){document.querySelectorAll(".logo-mark").forEach(el=>el.textContent=s.logoText);}
+  if(s.faviconImage){let link=document.querySelector('link[rel="icon"]');if(link)link.href=s.faviconImage;}
+  if(s.metaKeywords){let m=document.querySelector('meta[name="keywords"]');if(!m){m=document.createElement("meta");m.name="keywords";document.head.appendChild(m);}m.content=s.metaKeywords;}
+  if(s.ogImage){let m=document.querySelector('meta[property="og:image"]');if(!m){m=document.createElement("meta");m.setAttribute("property","og:image");document.head.appendChild(m);}m.content=s.ogImage;}
+  if(!isAdmin&&!window.__anbcInjected){window.__anbcInjected=true;
+    if(s.customCss){const st=document.createElement("style");st.textContent=s.customCss;document.head.appendChild(st);}
+    if(s.customHead){const d=document.createElement("div");d.innerHTML=s.customHead;Array.from(d.childNodes).forEach(n=>document.head.appendChild(n));}
+    if(s.gaId){const sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(s.gaId);document.head.appendChild(sc);
+      const sc2=document.createElement("script");sc2.textContent="window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','"+s.gaId.replace(/'/g,"")+"');";document.head.appendChild(sc2);}
+    if(s.pixelId){const sc=document.createElement("script");sc.textContent="!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','"+s.pixelId.replace(/'/g,"")+"');fbq('track','PageView');";document.head.appendChild(sc);}
+    if(s.customJs){const sc=document.createElement("script");sc.textContent=s.customJs;document.body.appendChild(sc);}
+    if(String(s.maintenanceMode||"no")==="yes"){const ov=document.createElement("div");
+      ov.style.cssText="position:fixed;inset:0;z-index:999;background:#070a1a;color:#fff;display:grid;place-items:center;text-align:center;padding:30px";
+      ov.innerHTML="<div><h1 style='font-family:Georgia,serif;font-size:42px;margin-bottom:14px'>"+esc(s.siteName||"Anbc Events")+"</h1><p style='color:#b9b4d6;max-width:520px'>"+esc(s.maintenanceMessage||"We are updating our website. Please call us for enquiries.")+"</p><p style='margin-top:18px;color:#ffd98a;font-weight:800'>"+esc(s.phone||"")+"</p></div>";
+      document.body.appendChild(ov);}
+  }
+  document.querySelectorAll('[data-render="blogs"]').forEach(box=>{
+    box.innerHTML=activeOnly(DB.blogs||[]).map(b=>'<article class="card reveal in" data-tilt>'+(b.image?'<div class="thumb"><img src="'+safeImg(b)+'" data-fallback="'+safeFallback(b)+'" alt="'+esc(b.title)+'" loading="lazy"></div>':"")+
+     '<span class="pill">'+esc(b.category||"Blog")+'</span><h3>'+esc(b.title)+'</h3><p class="muted" style="font-size:13px">'+esc(b.date||"")+" | "+esc(b.author||"Anbc Events")+'</p><p style="margin-top:8px">'+esc(b.excerpt||"")+'</p>'+
+     '<p style="margin-top:16px"><button class="btn small primary" data-blog-open="'+b.id+'">Read Full Article</button></p></article>').join("");
+    box.querySelectorAll("[data-blog-open]").forEach(btn=>btn.onclick=()=>{
+      const b=(DB.blogs||[]).find(x=>x.id===btn.getAttribute("data-blog-open")); if(!b)return;
+      document.getElementById("blogCat").textContent=b.category||"Blog";
+      document.getElementById("blogTitle").textContent=b.title;
+      document.getElementById("blogMeta").textContent=(b.date||"")+" | "+(b.author||"Anbc Events");
+      document.getElementById("blogBody").textContent=b.content||b.excerpt||"";
+      document.getElementById("blogModal").classList.add("open");});});
+  document.querySelectorAll('[data-render="clients"]').forEach(box=>{
+    box.innerHTML=activeOnly(DB.clients||[]).map(c=>'<div class="card client-logo reveal in"><div><img src="'+safeImg(c)+'" data-fallback="'+safeFallback(c)+'" alt="'+esc(c.name)+' logo" style="height:78px;width:100%;object-fit:contain;margin-bottom:10px"><div>'+esc(c.name)+'</div></div></div>').join("");});
+  document.querySelectorAll('[data-render="timeline"]').forEach(box=>{
+    box.innerHTML=activeOnly(DB.timeline||[]).slice().sort((a,b)=>(+a.order||0)-(+b.order||0)).map(t=>'<div class="card reveal in timeline-item"><span class="pill">'+esc(t.year)+'</span><h3>'+esc(t.title)+'</h3><p>'+esc(t.description)+'</p></div>').join("");});
+  const slug=location.pathname.split("/").pop().replace(".html","");
+  const sp=(DB.servicePages||[]).find(x=>x.slug===slug);
+  if(sp){const h1=document.querySelector(".hero h1"); if(h1&&sp.title&&sp.title!==SEED.servicePages?.find(y=>y.slug===slug)?.title) h1.textContent=sp.title;
+    const sub=document.querySelector('[data-content="heroSub"]'); if(sub&&sp.intro) sub.textContent=sp.intro;}
+  const logos=document.querySelectorAll(".client-logo");
+  const clientMedia=media.filter(m=>m.category==="Client Logo");
+  if(logos.length&&clientMedia.length){logos.forEach((el,i)=>{const m=clientMedia[i]; if(!m) return;
+    el.innerHTML='<div><img src="'+safeImg(m)+'" data-fallback="'+safeFallback(m)+'" alt="'+esc(m.alt||m.title)+'" style="height:64px;width:100%;object-fit:cover;border-radius:12px;margin-bottom:10px"><div>'+esc(m.title)+'</div></div>';});}
+}
+function renderAll(){
+  ["agencyName","agencyTagline","agencyLink","showAgencyCredit","superAdminPassword"].forEach(k=>delete DB.settings[k]);
+  const s=DB.settings; applySettingsExtras(s);
+  document.querySelectorAll("[data-setting]").forEach(el=>{const k=el.getAttribute("data-setting"); if(s[k]) el.textContent=s[k];});
+  document.querySelectorAll("[data-tel]").forEach(el=>el.href="tel:"+String(s.phone||"").replace(/[^+\d]/g,""));
+  document.querySelectorAll("[data-mail]").forEach(el=>el.href="mailto:"+(s.email||""));
+  document.querySelectorAll("[data-wa]").forEach(el=>el.href="https://wa.me/"+String(s.phone||"").replace(/\D/g,"")+"?text="+encodeURIComponent("Hello Anbc Events, I want to plan an event."));
+  document.querySelectorAll('[data-render="services"]').forEach(box=>{
+    const limit=parseInt(box.getAttribute("data-limit")||"99",10); const detailed=box.hasAttribute("data-detailed");
+    box.innerHTML=activeOnly(DB.services).slice(0,limit).map((x,i)=>
+      '<article class="card reveal in" data-tilt><div class="thumb"><img src="'+safeImg(x)+'" data-fallback="'+safeFallback(x)+'" alt="'+esc(x.title)+' by Anbc Events" loading="lazy"></div>'+icon(i)+
+      '<h3>'+esc(x.title)+'</h3><p><strong style="color:#b8302a">'+esc(x.short)+'</strong></p><p style="margin-top:8px">'+esc(detailed?x.description:(x.description||"").slice(0,150)+"...")+'</p>'+
+      (detailed&&x.deliverables?'<ul class="ticklist">'+(Array.isArray(x.deliverables)?x.deliverables:String(x.deliverables).split("|")).map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul>':"")+
+      (x.price?'<p style="margin-top:14px"><span class="pill">'+esc(x.price)+'</span></p>':"")+'<p style="margin-top:18px"><a class="btn small" href="contact.html?service='+encodeURIComponent(x.title)+'">Plan This Event</a></p></article>').join("");});
+  document.querySelectorAll('[data-render="portfolio"]').forEach(box=>{
+    box.innerHTML=activeOnly(DB.portfolio).map(x=>
+      '<article class="card reveal in pf-item" data-cat="'+esc(x.category)+'" data-tilt><div class="thumb"><img src="'+safeImg(x)+'" data-fallback="'+safeFallback(x)+'" alt="'+esc(x.title)+'" loading="lazy"></div>'+
+      '<span class="pill">'+esc(x.category)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.description)+'</p>'+
+      '<p style="margin-top:16px"><button class="btn small" data-lightbox="'+safeImg(x)+'" data-original="'+esc(x.original||"")+'" data-caption="'+esc(x.title+" - "+x.category)+'">View Glimpse</button></p></article>').join("");});
+  document.querySelectorAll('[data-render="faqs"]').forEach(box=>{
+    box.innerHTML=activeOnly(DB.faqs).map(x=>'<div class="faq-item reveal in"><button class="faq-q" type="button">'+esc(x.question)+'<span class="plus">+</span></button><div class="faq-a"><div>'+esc(x.answer)+'</div></div></div>').join("");});
+  const slider=document.querySelector('[data-render="testimonials"]');
+  if(slider){const items=activeOnly(DB.testimonials);
+    slider.innerHTML='<div class="slider"><div class="slides">'+items.map(x=>'<div class="slide"><div style="color:#f5b942;letter-spacing:4px;font-size:20px">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;'+esc(x.text)+'&rdquo;</blockquote><div class="who">'+esc(x.name)+'</div><div style="color:#b9b4d6">'+esc(x.role)+'</div></div>').join("")+'</div></div><div class="dots">'+items.map((_,i)=>'<button aria-label="Testimonial '+(i+1)+'" class="'+(i===0?"on":"")+'"></button>').join("")+'</div>';
+    let idx=0;const track=slider.querySelector(".slides"),dots=slider.querySelectorAll(".dots button");
+    function go(n){idx=(n+items.length)%items.length;track.style.transform="translateX(-"+(idx*100)+"%)";dots.forEach((d,i)=>d.classList.toggle("on",i===idx));}
+    dots.forEach((d,i)=>d.onclick=()=>go(i)); if(items.length>1&&String(DB.settings.autoplaySlider||"yes")!=="no") setInterval(()=>go(idx+1),5200);}
+  const ann=activeOnly(DB.notifications).find(n=>n.type==="announcement");
+  const bar=document.getElementById("announce");
+  if(bar&&ann&&!sessionStorage.getItem("anbc_ann_closed")){bar.style.display="block";bar.querySelector("span").innerHTML="<strong>"+esc(ann.title)+":</strong> "+esc(ann.message);}
+  else if(bar) bar.style.display="none";
+  bindDynamic();
+}
+function bindDynamic(){
+  document.querySelectorAll(".faq-q").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+  document.querySelectorAll("[data-lightbox]").forEach(b=>b.onclick=()=>{if(String(DB.settings.featureLightbox||"yes")==="no"){toast("info","Gallery preview is off","This feature is disabled by the site administrator.");return;}
+    const m=document.getElementById("lightbox"); m.querySelector("img").src=b.getAttribute("data-lightbox");
+    m.querySelector("p").textContent=b.getAttribute("data-caption"); m.classList.add("open");});
+  document.querySelectorAll("[data-tilt]").forEach(card=>{
+    card.onmousemove=e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-6px)";};
+    card.onmouseleave=()=>card.style.transform="";});
+}
+async function syncFromSheet(showToast){
+  const url=appsUrl();
+  if(!url){if(showToast) toast("info","Local mode","Google Sheets is not connected yet. Showing built-in and admin-saved content."); return false;}
+  try{const res=await fetch(url+(url.includes("?")?"&":"?")+"action=all"); const data=await res.json();
+    if(data&&data.ok!==false){DB=mergeData(DB,data.data||data); localStorage.setItem(LS_KEY,JSON.stringify(DB)); renderAll();
+      toast("success","Live data loaded","Content is now rendering from Google Sheets via Apps Script."); return true;}
+    throw new Error("Bad response");
+  }catch(e){toast("error","Sheet sync failed","Could not reach Google Apps Script. Showing saved content instead."); return false;}
+}
+function postToSheet(payload){
+  const url=appsUrl(); if(!url) return Promise.resolve(false);
+  return fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(()=>true).catch(()=>false);
+}
+function initEnquiry(){
+  if(String(DB.settings.featureEnquiry||"yes")==="no"){document.querySelectorAll("form.enquiry").forEach(f=>{f.innerHTML="<p>Online enquiries are temporarily closed. Please call us instead.</p>";});return;}
+  document.querySelectorAll("form.enquiry").forEach(form=>{
+    const pre=new URLSearchParams(location.search).get("service");
+    if(pre){const sel=form.querySelector('[name="eventType"]'); if(sel) sel.value=pre;}
+    form.addEventListener("submit",async e=>{e.preventDefault();
+      const fd=new FormData(form); const data={}; fd.forEach((v,k)=>data[k]=String(v).trim());
+      if(data.website){toast("success","Enquiry received","Thank you. Our team will call you shortly.");form.reset();return;}
+      delete data.website;
+      const hits=JSON.parse(localStorage.getItem("anbc_rate_v1")||"[]").filter(t=>Date.now()-t<600000);
+      if(hits.length>=3){toast("error","Please wait a moment","Too many enquiries from this device. Please call us on +91 88000 00142 instead.");return;}
+      hits.push(Date.now());localStorage.setItem("anbc_rate_v1",JSON.stringify(hits));
+      if(!data.name||!/^[+\d][\d\s-]{7,}$/.test(data.phone||"")||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email||"")){
+        toast("error","Please check the form","Name, a valid phone number and a valid email are required."); return;}
+      data.id="enq-"+Date.now(); data.status="new"; data.createdAt=new Date().toISOString(); data.source=location.pathname;
+      const list=JSON.parse(localStorage.getItem(LS_ENQ)||"[]"); list.unshift(data); localStorage.setItem(LS_ENQ,JSON.stringify(list));
+      const sent=await postToSheet({action:"enquiry",data:data});
+      toast("success","Enquiry received","Thank you, "+data.name+". Our team will call you shortly."+(sent?" Your enquiry was saved to Google Sheets.":" Saved on this device; connect Apps Script in Admin to store it in Google Sheets."),7000);
+      const ps=document.getElementById("printSummary");
+      ps.innerHTML="<h1>Anbc Events - Enquiry Summary</h1><p><strong>Name:</strong> "+esc(data.name)+"</p><p><strong>Phone:</strong> "+esc(data.phone)+"</p><p><strong>Email:</strong> "+esc(data.email)+"</p><p><strong>Event:</strong> "+esc(data.eventType||"")+" "+esc(data.eventDate||"")+" "+esc(data.city||"")+"</p><p><strong>Guests:</strong> "+esc(data.guests||"-")+" <strong>Budget:</strong> "+esc(data.budget||"-")+"</p><p><strong>Message:</strong> "+esc(data.message||"")+"</p><p>Anbc Events, E-261 Lajpat Nagar, New Delhi-110024, +91 88000 00142</p>";
+      let pb=form.querySelector("[data-print-btn]");
+      if(!pb){pb=document.createElement("button");pb.type="button";pb.className="btn small";pb.setAttribute("data-print-btn","1");
+        pb.textContent="Print Enquiry Summary";pb.onclick=()=>window.print();form.appendChild(pb);}
+      form.reset();});
+  });
+}
+document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.getAttribute("data-fallback")&&t.src!==t.getAttribute("data-fallback")){t.src=t.getAttribute("data-fallback");}},true);
+function initMotion(){
+  setTimeout(()=>document.getElementById("preloader").classList.add("done"),String(DB.settings.featurePreloader||"yes")==="no"?0:650);
+  const burger=document.getElementById("burger"),links=document.getElementById("navLinks");
+  if(burger) burger.onclick=()=>{const open=links.classList.toggle("open");burger.setAttribute("aria-expanded",open);};
+  const page=location.pathname.split("/").pop()||"index.html";
+  document.querySelectorAll("nav.links a").forEach(a=>{const href=a.getAttribute("href");
+    if(href===page||(page==="index.html"&&href==="home.html")||(page==="home.html"&&href==="index.html")) a.classList.add("active");});
+  window.addEventListener("scroll",()=>{const h=document.documentElement;
+    document.getElementById("progress").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+    const top=document.getElementById("toTop"); if(top) top.classList.toggle("show",h.scrollTop>600);},{passive:true});
+  const top=document.getElementById("toTop"); if(top) top.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  document.querySelectorAll("[data-count]").forEach(el=>{if(String(DB.settings.featureCounters||"yes")==="no"){el.textContent=el.getAttribute("data-count");return;}
+    const target=el.getAttribute("data-count"); const num=parseInt(target,10);
+    if(isNaN(num)){el.textContent=target;return;}
+    const obs=new IntersectionObserver(es=>{if(!es[0].isIntersecting) return; obs.disconnect();
+      let cur=0;const suffix=target.replace(/[\d]/g,"");const step=Math.max(1,Math.ceil(num/50));
+      const t=setInterval(()=>{cur+=step;if(cur>=num){cur=num;clearInterval(t);}el.textContent=cur+suffix;},28);},{threshold:.4});
+    obs.observe(el);});
+  const words=["Corporate Events","Brand Activations","Product Launches","Conferences","Exhibitions","Celebrations"];
+  const rot=document.getElementById("rotator"); let wi=0;
+  if(rot) setInterval(()=>{wi=(wi+1)%words.length;rot.innerHTML="<span>"+words[wi]+"</span>";},2400);
+  document.querySelectorAll(".magnetic").forEach(btn=>{
+    btn.addEventListener("mousemove",e=>{const r=btn.getBoundingClientRect();
+      btn.style.transform="translate("+((e.clientX-r.left-r.width/2)*.16)+"px,"+((e.clientY-r.top-r.height/2)*.22)+"px)";});
+    btn.addEventListener("mouseleave",()=>btn.style.transform="");});
+  const canvas=document.getElementById("particles");
+  if(canvas&&String(DB.settings.motionOn||"yes")!=="no"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const ctx=canvas.getContext("2d");let W,H,pts=[];
+    function size(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;
+      pts=Array.from({length:Math.min(parseInt(DB.settings.particleDensity||"90",10),W/10)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,hue:Math.random()>.5?"245,185,66":"167,139,250"}));}
+    size();addEventListener("resize",size);
+    (function loop(){ctx.clearRect(0,0,W,H);
+      pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle="rgba("+p.hue+",.85)";ctx.fill();});
+      for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<120){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle="rgba(255,255,255,"+(0.13*(1-d/120))+")";ctx.stroke();}}
+      requestAnimationFrame(loop);})();}
+  document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+    const cat=b.getAttribute("data-filter");
+    document.querySelectorAll(".pf-item").forEach(item=>{item.style.display=(cat==="All"||item.getAttribute("data-cat")===cat)?"":"none";});});
+  document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open");}));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(m=>m.classList.remove("open"));});
+  const annClose=document.getElementById("annClose");
+  if(annClose) annClose.onclick=()=>{document.getElementById("announce").style.display="none";sessionStorage.setItem("anbc_ann_closed","1");};
+}
+function initSearch(){
+  document.querySelectorAll("[data-search-input]").forEach(inp=>{
+    inp.addEventListener("input",()=>{
+      const q=inp.value.trim().toLowerCase();
+      const scope=document.querySelector(inp.getAttribute("data-search-input"));
+      if(!scope)return;
+      scope.querySelectorAll(".card").forEach(card=>{
+        card.style.display=(!q||card.textContent.toLowerCase().indexOf(q)>-1)?"":"none";});
+    });});
+}
+function initNewsletter(){
+  const sec=document.getElementById("newsletterSec");
+  if(location.pathname.indexOf("admin")>-1){if(sec)sec.style.display="none";return;}
+  const form=document.getElementById("newsletterForm"); if(!form)return;
+  form.onsubmit=async e=>{e.preventDefault();
+    if(form.querySelector('[name="website"]').value){toast("success","Subscribed","Welcome to the Anbc Events newsletter.");form.reset();return;}
+    const email=form.querySelector('[name="newsletterEmail"]').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("error","Invalid email","Please enter a valid email to subscribe.");return;}
+    const list=JSON.parse(localStorage.getItem("anbc_subscribers_v1")||"[]");
+    if(list.some(x=>x.email===email)){toast("info","Already subscribed","This email is already on our newsletter list.");return;}
+    const sub={id:"sub-"+Date.now(),email:email,createdAt:new Date().toISOString(),status:"subscribed"};
+    list.unshift(sub);localStorage.setItem("anbc_subscribers_v1",JSON.stringify(list));
+    const sent=await postToSheet({action:"subscribe",data:sub});
+    toast("success","Subscribed","Welcome to the Anbc Events newsletter."+(sent?" Saved to Google Sheets.":""),6500);
+    form.reset();};
+}
+function initNotifications(){
+  if(location.pathname.indexOf("admin")>-1) return;
+  setTimeout(()=>{if(sessionStorage.getItem("anbc_welcomed"))return;sessionStorage.setItem("anbc_welcomed","1");
+    const n=activeOnly(DB.notifications).find(x=>x.type==="info");
+    if(n) toast("info",n.title,n.message,6500);},1400);
+  setTimeout(()=>{if(String(DB.settings.offerPopup||"yes")==="no")return; if(sessionStorage.getItem("anbc_offer_seen"))return;
+    const offer=activeOnly(DB.notifications).find(x=>x.type==="offer"); if(!offer) return;
+    sessionStorage.setItem("anbc_offer_seen","1");
+    const m=document.getElementById("offerModal");
+    m.querySelector("h3").textContent=offer.title; m.querySelector("p").textContent=offer.message;
+    m.classList.add("open"); toast("offer",offer.title,offer.message,7000);},parseInt(DB.settings.offerDelay||"6500",10));
+  const close=document.getElementById("offerClose");
+  if(close) close.onclick=()=>document.getElementById("offerModal").classList.remove("open");
+}
+document.addEventListener("DOMContentLoaded",()=>{renderAll();initMotion();initEnquiry();initNewsletter();initSearch();initNotifications();syncFromSheet(false);});
+</script>
+</body>
+</html>

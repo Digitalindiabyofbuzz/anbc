@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /ofbuzzadmin.html
+Sitemap: https://www.anbcevents.com/sitemap.xml
