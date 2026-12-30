@@ -455,7 +455,7 @@ const ADMIN_MODE="owner"; /* owner = Owner Admin, super = OfBuzz Super Admin */
 const IS_SUPER=ADMIN_MODE==="super";
 let enquiries=JSON.parse(localStorage.getItem(LS_ENQ)||"[]");
 function saveDB(message){
-  localStorage.setItem(LS_KEY,JSON.stringify(DB));
+  cacheDB();
   if(DB.settings.appsScriptUrl) localStorage.setItem("anbc_apps_url",DB.settings.appsScriptUrl);
   postToSheet({action:"saveAll",data:DB}).then(ok=>{
     if(appsUrl()) toast(ok?"success":"error",ok?"Synced to Google Sheets":"Sheet sync failed",
@@ -500,12 +500,12 @@ const CRUD={
    {key:"deliverablesText",label:"Deliverables / Features (one per line)",type:"textarea"},
    {key:"price",label:"Price Label (optional, e.g. Starting Rs. 50,000)"},{key:"order",label:"Order",type:"number"},
    {key:"active",label:"Visible",type:"select",options:["yes","no"]},{key:"alt",label:"Photo Alt Text"},
-   {key:"image",label:"Service / Product Photo",type:"image"}]},
+   {key:"image",label:"Service / Product Photo",type:"image"},{key:"altImage",label:"Second Photo (carousel)",type:"image"}]},
  portfolio:{label:"Portfolio",titleKey:"title",fields:[
    {key:"title",label:"Title"},{key:"category",label:"Category",type:"select",options:["Corporate Events","Branding","Events","Entertainment Events","Wedding","Other"]},
    {key:"description",label:"Description",type:"textarea"},{key:"order",label:"Order",type:"number"},
    {key:"active",label:"Visible",type:"select",options:["yes","no"]},{key:"alt",label:"Photo Alt Text"},
-   {key:"image",label:"Portfolio Photo",type:"image"}]},
+   {key:"image",label:"Portfolio Photo",type:"image"},{key:"altImage",label:"Second Photo (carousel)",type:"image"}]},
  testimonials:{label:"Testimonials",titleKey:"name",fields:[
    {key:"name",label:"Client Name"},{key:"role",label:"Role / Event"},{key:"text",label:"Testimonial",type:"textarea"},
    {key:"rating",label:"Rating (1-5)",type:"number"},{key:"order",label:"Order",type:"number"},
@@ -518,12 +518,12 @@ const CRUD={
    {key:"description",label:"Offer Description",type:"textarea"},{key:"validity",label:"Validity Text"},
    {key:"startDate",label:"Start Date",type:"date"},{key:"endDate",label:"End Date",type:"date"},
    {key:"order",label:"Order",type:"number"},{key:"active",label:"Active",type:"select",options:["yes","no"]},
-   {key:"image",label:"Offer Photo",type:"image"}]},
+   {key:"image",label:"Offer Photo",type:"image"},{key:"altImage",label:"Second Photo (carousel)",type:"image"}]},
  blogs:{label:"Blogs",titleKey:"title",fields:[
    {key:"title",label:"Blog Title",full:1},{key:"category",label:"Category"},{key:"date",label:"Date",type:"date"},
    {key:"author",label:"Author"},{key:"excerpt",label:"Excerpt",type:"textarea"},
    {key:"content",label:"Full Content",type:"textarea",rows:7},{key:"order",label:"Order",type:"number"},
-   {key:"active",label:"Visible",type:"select",options:["yes","no"]},{key:"image",label:"Blog Photo",type:"image"}]},
+   {key:"active",label:"Visible",type:"select",options:["yes","no"]},{key:"image",label:"Blog Photo",type:"image"},{key:"altImage",label:"Second Photo (carousel)",type:"image"}]},
  clients:{label:"Client Logos",titleKey:"name",fields:[
    {key:"name",label:"Client Name"},{key:"order",label:"Order",type:"number"},
    {key:"active",label:"Visible",type:"select",options:["yes","no"]},{key:"image",label:"Client Logo Photo",type:"image"}]},
@@ -555,7 +555,7 @@ function crudPanel(key){
   return '<div class="card">'+(key==="media"?mediaImportBanner():"")+'<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px">'+
    '<h3 style="margin:0">'+cfg.label+' ('+items.length+')</h3><button class="btn primary small" data-add="'+key+'">Add New</button></div>'+
    '<div style="overflow:auto"><table class="admin-table"><tr><th>Photo</th><th>Title</th><th>Category / Type</th><th>Order</th><th>Visible</th><th>Actions</th></tr>'+
-   items.map(x=>'<tr><td>'+'<img src="'+safeImg(x)+'"")+'" data-fallback="'+safeFallback(x)+'" alt="">'+'</td><td><strong>'+esc(x[cfg.titleKey]||"")+'</strong><div class="muted">'+esc((x.description||x.short||x.message||x.text||"").slice(0,90))+'</div></td>'+
+   items.map(x=>'<tr><td>'+'<img src="'+safeImg(x)+'" data-fallback="'+safeFallback(x)+'" alt="">'+'</td><td><strong>'+esc(x[cfg.titleKey]||"")+'</strong><div class="muted">'+esc((x.description||x.short||x.message||x.text||"").slice(0,90))+'</div></td>'+
     '<td>'+esc(x.category||x.type||x.role||"")+'</td><td>'+esc(x.order||"")+'</td><td>'+esc(x.active||"yes")+'</td>'+
     '<td><div class="row-actions"><button class="btn small ghost" data-edit="'+key+':'+x.id+'">Edit</button>'+
     '<button class="btn small ghost" data-move="'+key+':'+x.id+':-1">Up</button><button class="btn small ghost" data-move="'+key+':'+x.id+':1">Down</button>'+
@@ -815,11 +815,23 @@ function initAdmin(){
   const sess=JSON.parse(sessionStorage.getItem(key)||"null");
   const timeout=parseInt(DB.settings.sessionTimeout||"120",10)*60000;
   if(sess&&Date.now()-sess.at<timeout) showApp();
-  document.getElementById("loginForm").onsubmit=e=>{e.preventDefault();
+  document.getElementById("loginForm").onsubmit=async e=>{e.preventDefault();
     const pw=document.getElementById("adminPassword").value;
+    const grant=()=>{sessionStorage.setItem(key,JSON.stringify({at:Date.now()}));showApp();};
+    const deny=()=>toast("error","Wrong password","Please check the password and try again.");
+    const url=appsUrl();
+    if(url){
+      try{
+        const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
+        const r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+          body:JSON.stringify({action:"adminLogin",role:IS_SUPER?"super":"admin",password:pw}),signal:ctl.signal});
+        clearTimeout(timer);
+        const d=await r.json();
+        if(d&&d.action==="adminLogin"){d.ok?grant():deny();return;}
+      }catch(err){/* API unreachable or old script: fall back to local config below */}
+    }
     const expected=IS_SUPER?(DB.settings.superAdminPassword||"ofbuzz@123"):(DB.settings.adminPassword||"anbc@123");
-    if(pw===expected){sessionStorage.setItem(key,JSON.stringify({at:Date.now()}));showApp();}
-    else toast("error","Wrong password","Please check the password and try again.");};
+    if(pw===expected) grant(); else deny();};
   document.getElementById("logoutBtn").onclick=()=>{sessionStorage.removeItem(key);location.reload();};
   /* Pull enquiries from Sheet when connected */
   if(appsUrl()){fetch(appsUrl()+(appsUrl().includes("?")?"&":"?")+"action=enquiries")
@@ -861,9 +873,13 @@ const LS_KEY="anbc_data_v1", LS_ENQ="anbc_enquiries_v1";
 let DB=JSON.parse(JSON.stringify(SEED));
 try{const local=JSON.parse(localStorage.getItem(LS_KEY)||"null"); if(local) DB=mergeData(DB,local);}catch(e){}
 function mergeData(base,over){const out=JSON.parse(JSON.stringify(base)); if(!over) return out;
-  if(over.settings) out.settings=Object.assign({},out.settings,over.settings);
+  if(over.settings){const clean={};Object.keys(over.settings).forEach(k=>{const v=over.settings[k];if(v!==null&&v!==undefined&&String(v)!=="")clean[k]=v;});out.settings=Object.assign({},out.settings,clean);}
   if(over.originals) out.originals=Object.assign({},out.originals||{},over.originals);
-  ["services","portfolio","testimonials","faqs","notifications","media","offers","blogs","clients","timeline","servicePages"].forEach(k=>{if(Array.isArray(over[k])&&over[k].length){const seedById={};(base[k]||[]).forEach(x=>seedById[x.id]=x);out[k]=over[k].map(x=>{const s=seedById[x.id];var _im=String(x.image||"");var _badArt=_im.indexOf("data:image/svg+xml")===0||_im.indexOf("gen"+"-")>=0;if(s&&(_badArt||!(_im.indexOf("data:")===0||_im.indexOf("https://")===0||_im.indexOf("orig:")===0)))x=Object.assign({},x,{image:s.image||""});if(s&&s.altImage)x=Object.assign({},x,{altImage:s.altImage});if(s&&s.lightbox&&!x.lightbox)x=Object.assign({},x,{lightbox:s.lightbox});if(s&&s.order)x=Object.assign({},x,{order:s.order});return x;});}}); return out;}
+  ["services","portfolio","testimonials","faqs","notifications","media","offers","blogs","clients","timeline","servicePages"].forEach(k=>{if(Array.isArray(over[k])&&over[k].length){const seedById={};(base[k]||[]).forEach(x=>seedById[x.id]=x);out[k]=over[k].map(x=>{const sd=seedById[x.id];if(sd){const keep={};["image","altImage","original","fallback"].forEach(f=>{if(!x[f]&&sd[f])keep[f]=sd[f];});x=Object.assign({},x,keep);}return x;});}}); return out;}
+function cacheDB(){try{const slim=JSON.parse(JSON.stringify(DB));delete slim.originals;
+  ["services","portfolio","testimonials","media","offers","blogs","clients","servicePages"].forEach(k=>{(slim[k]||[]).forEach(x=>{["image","altImage","fallback","seedImage"].forEach(f=>{if(typeof x[f]==="string"&&x[f].indexOf("data:")===0&&x[f].length>60000)x[f]="";});});});
+  localStorage.setItem(LS_KEY,JSON.stringify(slim));
+  localStorage.setItem("anbc_api_cache_at",String(Date.now()));}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function appsUrl(){return (localStorage.getItem("anbc_apps_url")||DB.settings.appsScriptUrl||(typeof SITE_CONFIG!=="undefined"?SITE_CONFIG.appsScriptUrl:"")||APPS_SCRIPT_URL||"").trim();}
 function toast(type,title,message,ms){const box=document.getElementById("toasts"); if(!box) return;
@@ -1100,19 +1116,38 @@ function bindDynamic(){enhanceDuo();
       card.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-6px)";};
     card.onmouseleave=()=>card.style.transform="";});
 }
+let _syncPromise=null;
 async function syncFromSheet(showToast){
   const url=appsUrl();
   if(!url){if(showToast) toast("info","Local mode","Google Sheets is not connected yet. Showing built-in and admin-saved content."); return false;}
-  try{const res=await fetch(url+(url.includes("?")?"&":"?")+"action=all"); const data=await res.json();
-    if(data&&data.ok!==false){DB=mergeData(DB,data.data||data); localStorage.setItem(LS_KEY,JSON.stringify(DB)); renderAll();
-      toast("success","Live data loaded","Content is now rendering from Google Sheets via Apps Script."); return true;}
-    throw new Error("Bad response");
-  }catch(e){toast("error","Sheet sync failed","Could not reach Google Apps Script. Showing saved content instead."); return false;}
+  const age=Date.now()-(+localStorage.getItem("anbc_api_cache_at")||0);
+  if(!showToast&&age<30000) return true;
+  if(_syncPromise) return _syncPromise;
+  _syncPromise=(async()=>{
+    try{
+      const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),10000);
+      const res=await fetch(url+(url.includes("?")?"&":"?")+"action=all",{signal:ctl.signal});
+      clearTimeout(timer);
+      const data=await res.json();
+      if(data&&data.ok!==false){DB=mergeData(DB,data.data||data);cacheDB();renderAll();
+        if(showToast) toast("success","Live data loaded","Content is now rendering from Google Sheets via Apps Script.");
+        return true;}
+      throw new Error("Bad response");
+    }catch(e){if(showToast) toast("error","Sheet sync failed","Could not reach Google Apps Script. Showing saved content instead."); return false;}
+    finally{_syncPromise=null;}
+  })();
+  return _syncPromise;
 }
-function postToSheet(payload){
-  const url=appsUrl(); if(!url) return Promise.resolve(false);
-  return fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
-    .then(()=>true).catch(()=>false);
+async function postToSheet(payload){
+  const url=appsUrl(); if(!url) return false;
+  try{
+    const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),30000);
+    const r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(payload),signal:ctl.signal});
+    clearTimeout(timer);
+    const d=await r.json().catch(()=>null);
+    return !!(d&&d.ok===true);
+  }catch(e){return false;}
 }
 function initEnquiry(){
   if(String(DB.settings.featureEnquiry||"yes")==="no"){document.querySelectorAll("form.enquiry").forEach(f=>{f.innerHTML="<p>Online enquiries are temporarily closed. Please call us instead.</p>";});return;}
